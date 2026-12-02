@@ -136,6 +136,16 @@ h4,
   background: transparent;
   color: var(--cream);
 }
+.btn-outline-cream {
+  border-color: color-mix(in srgb, var(--cream) 60%, transparent);
+  color: var(--cream);
+}
+.btn-outline-cream:hover,
+.btn-outline-cream:focus-visible {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
 .btn .btn-arrow {
   transition: transform 0.3s ease;
 }

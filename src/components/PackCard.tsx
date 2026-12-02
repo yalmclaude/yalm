@@ -77,8 +77,13 @@ export function PackCard({ pack }: { pack: PackCardData }) {
 export function CustomFormulaCard({ minItems }: { minItems: number }) {
   return (
     <Link href="/formules/personnalisee" className={`${CARD} !bg-ink !text-cream hover:!border-bordeaux`}>
-      <div className="mb-6 flex aspect-[4/3] items-center justify-center border border-cream/20">
-        <span className="font-serif text-4xl italic sm:text-5xl">sur mesure</span>
+      <div className="mb-6 aspect-[4/3] overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/galerie/colonnes-plissees.webp"
+          alt="Colonnes plissées de décoration"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
       </div>
       <p className="label-caps text-cream/55">À composer</p>
       <h4 className="mt-2 font-serif text-3xl leading-tight tracking-[-0.01em]">Formule personnalisée</h4>
@@ -86,7 +91,7 @@ export function CustomFormulaCard({ minItems }: { minItems: number }) {
         Composez votre propre formule à partir de {minItems} prestations, à un tarif avantageux.
       </p>
       <div className="mt-6 flex items-end justify-between border-t border-cream/20 pt-4">
-        <span className="font-serif text-2xl">Sur mesure</span>
+        <span className="font-serif text-2xl">Dès {minItems} prestations</span>
         <span className="label-caps transition-transform group-hover:translate-x-1">Composer →</span>
       </div>
     </Link>
