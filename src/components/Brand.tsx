@@ -51,13 +51,15 @@ export function SectionTitle({
   );
 }
 
-// Typographic wordmark: YALM in Bodoni with a small spaced EVENTS.
-export function Wordmark({ className = "" }: { className?: string }) {
+// Brand logo image: bordeaux on light grounds, cream on the bordeaux footer.
+export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
   return (
-    <span className={`inline-flex items-baseline gap-2 leading-none ${className}`}>
-      <span className="font-serif text-[1.9em] tracking-[0.12em]">YALM</span>
-      <span className="label-caps !text-[0.55em] !tracking-[0.4em] opacity-70">Events</span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={tone === "light" ? "/logo-cream.png" : "/logo-tight.png"}
+      alt="YALM Events"
+      className={`h-auto w-auto ${className}`}
+    />
   );
 }
 
@@ -117,8 +119,8 @@ export function SiteFooter() {
   return (
     <footer className="bg-ink text-cream">
       <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
-        <Link href="/" className="inline-block text-[clamp(1.6rem,4vw,2.6rem)]">
-          <Wordmark />
+        <Link href="/" className="inline-block">
+          <Logo tone="light" className="!w-36 sm:!w-44" />
         </Link>
         <div className="mt-12 grid gap-10 border-t border-cream/15 pt-10 sm:grid-cols-3">
           <div>
