@@ -1,17 +1,15 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/HeroSection";
-import { SiteFooter } from "@/components/Brand";
 
-// Home: just the introduction. Prestations, formules, the process and contact each have
-// their own page (see the header tabs).
+// Home: a single screen (no scrolling): the header and the main photo with the title.
+// The other pages have their own tabs; legal links sit at the bottom of the photo.
 export default function HomePage() {
   return (
-    <>
+    <div className="flex h-svh flex-col overflow-hidden">
       <SiteHeader />
-      <main className="flex flex-1 flex-col overflow-x-clip bg-cream">
+      <main className="flex flex-1 flex-col bg-cream">
         <HeroSection />
       </main>
-      <SiteFooter />
-    </>
+    </div>
   );
 }

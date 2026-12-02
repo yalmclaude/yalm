@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Simple luxury in the brand colours: warm beige paper and deep bordeaux (`ink` is the
-   bordeaux text colour). Titles in Marcellus, text and labels in Jost. */
+   bordeaux text colour). Poppins everywhere. */
 :root {
   --background: #f7ead5;
   --foreground: #4e0d15;
@@ -30,9 +30,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-marcellus);
-  --font-sans: var(--font-jost);
-  --font-script: var(--font-marcellus);
+  --font-serif: var(--font-poppins);
+  --font-sans: var(--font-poppins);
+  --font-script: var(--font-poppins);
 }
 
 html {
@@ -42,7 +42,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jost), "Jost", Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), "Poppins", Arial, Helvetica, sans-serif;
   font-weight: 300;
 }
 
@@ -51,23 +51,25 @@ h2,
 h3,
 h4,
 .font-serif {
-  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 /* Former brush-script accents use the title font. */
 .font-script {
-  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
 /* Small uppercase, widely spaced labels. */
 .label-caps {
-  font-family: var(--font-jost), "Jost", sans-serif;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -84,7 +86,7 @@ h4,
   -webkit-text-stroke: 1px var(--cream);
 }
 
-/* Square buttons, uppercase Jost; colours invert on hover. */
+/* Square buttons, uppercase Poppins; colours invert on hover. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -93,10 +95,10 @@ h4,
   border: 1px solid transparent;
   border-radius: 0;
   padding: 1.05rem 2rem;
-  font-family: var(--font-jost), sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   transition:
     background-color 0.3s ease,

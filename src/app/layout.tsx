@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Jost, Marcellus } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-// Marcellus (classical, refined capitals) for titles; Jost light for text and labels.
-const marcellus = Marcellus({
-  variable: "--font-marcellus",
+// Poppins, a modern sans-serif, for everything (titles medium, text light).
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: "400",
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -34,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${marcellus.variable} ${jost.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

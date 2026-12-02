@@ -6,7 +6,7 @@
 <title>Yalm Events — Générateur de coffrets</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
 :root {
   --blanc: #FBF8F3;
@@ -18,14 +18,14 @@
   --texte-soft: #6E625A;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--blanc); font-family: 'Jost', sans-serif; color: var(--texte); }
+html, body { background: var(--blanc); font-family: 'Poppins', sans-serif; color: var(--texte); }
 button { font-family: inherit; cursor: pointer; }
 input, select { font-family: inherit; }
 input:focus, select:focus { outline: none; border-color: var(--bordeaux) !important; }
 img { max-width: 100%; }
 a { color: inherit; }
 
-.btn { border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: 'Jost', sans-serif; }
+.btn { border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; }
 .btn-primary { background: var(--bordeaux); color: var(--blanc); padding: 13px 26px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 2px; }
 .btn-outline { background: none; border: 1px solid var(--bordeaux); color: var(--bordeaux); padding: 9px 16px; font-size: 12px; border-radius: 2px; }
 .btn-ghost { background: none; border: 1px solid var(--beige-dark); color: var(--texte); padding: 9px 16px; font-size: 12px; border-radius: 2px; }
@@ -547,7 +547,7 @@ function renderDashboard() {
   const rows = state.index.map(c => `
     <div class="coffret-row" style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--beige-dark);border-radius:3px;padding:18px 22px;flex-wrap:wrap;gap:14px">
       <div>
-        <p style="font-family:'Marcellus',serif;font-size:18px">${esc(c.names) || "(sans nom)"}</p>
+        <p style="font-family:'Poppins',serif;font-size:18px">${esc(c.names) || "(sans nom)"}</p>
         <p style="font-family:Inter,sans-serif;font-size:12px;color:var(--texte-soft);margin-top:4px">
           ${esc(c.date) || "Date non définie"} ${c.location ? "— " + esc(c.location) : ""} · identifiant ${esc(c.username) || "—"} · code ${esc(c.code) || "—"}
         </p>
@@ -569,7 +569,7 @@ function renderDashboard() {
         <img src="${LOGO_SRC}" alt="Yalm Events" style="width:48px;height:48px;border-radius:50%">
         <div>
           <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--texte-soft)">Yalm Events</p>
-          <h1 style="font-family:'Marcellus',serif;font-weight:400;font-size:28px">Générateur de coffrets</h1>
+          <h1 style="font-family:'Poppins',serif;font-weight:400;font-size:28px">Générateur de coffrets</h1>
         </div>
       </div>
       <button class="btn btn-primary" data-action="new">${ic.plus} Nouveau coffret</button>
@@ -579,7 +579,7 @@ function renderDashboard() {
       : state.index.length === 0
         ? `<div style="text-align:center;padding:80px 24px;border:1px dashed var(--beige-dark);border-radius:4px">
             <div style="color:var(--beige-dark);margin-bottom:14px">${ic.cam}</div>
-            <p style="font-family:'Marcellus',serif;font-style:italic;font-size:19px;color:var(--texte-soft);margin-bottom:20px">Aucun coffret pour l'instant.</p>
+            <p style="font-family:'Poppins',serif;font-style:italic;font-size:19px;color:var(--texte-soft);margin-bottom:20px">Aucun coffret pour l'instant.</p>
             <button class="btn btn-primary" data-action="new">Créer le premier coffret</button>
           </div>`
         : `<div style="display:flex;flex-direction:column;gap:14px">${rows}</div>`
@@ -593,7 +593,7 @@ function repeatSection(title, key, rowsHtml) {
   return `
   <div style="margin-bottom:40px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h3 style="font-family:'Marcellus',serif;font-size:19px;color:var(--bordeaux)">${title}</h3>
+      <h3 style="font-family:'Poppins',serif;font-size:19px;color:var(--bordeaux)">${title}</h3>
       <button class="btn btn-outline" data-action="add-${key}">${ic.plus} Ajouter</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -660,7 +660,7 @@ function renderEdit() {
   return `
   <div style="max-width:780px;margin:0 auto;padding:60px 24px 140px">
     <button style="background:none;border:none;color:var(--texte-soft);display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:30px" data-action="cancel-edit">${ic.arrowLeft} Retour aux coffrets</button>
-    <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:30px;margin-bottom:18px">Informations de l'événement</h2>
+    <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:30px;margin-bottom:18px">Informations de l'événement</h2>
     <p style="font-size:12px;color:var(--texte-soft);background:var(--beige);padding:12px 16px;border-radius:2px;margin-bottom:20px;line-height:1.6">
       Vous pouvez choisir vos photos, vidéos et fichiers audio directement depuis votre ordinateur avec le bouton ${ic.folder} : ils sont envoyés et hébergés de façon permanente. L'envoi peut prendre un moment pour les grosses vidéos.
     </p>
@@ -669,7 +669,7 @@ function renderEdit() {
     <button class="btn btn-primary" style="margin-bottom:14px;max-width:100%;text-align:left" data-action="pick-file" data-kind="mixed-bulk" data-accept="image/*,video/*,${AUDIO_ACCEPT},${ZIP_ACCEPT}" data-multiple="1" ${state.uploading ? "disabled" : ""}>${ic.folder} Importer tous vos fichiers (photos, vidéos, audios ou .zip)</button>
 
     <div style="border:1px solid var(--beige-dark);border-radius:2px;padding:18px 20px;margin-bottom:30px;background:var(--beige)">
-      <p style="font-family:'Marcellus',serif;font-size:16px;color:var(--bordeaux);margin-bottom:6px">Ajouter plusieurs liens à la fois</p>
+      <p style="font-family:'Poppins',serif;font-size:16px;color:var(--bordeaux);margin-bottom:6px">Ajouter plusieurs liens à la fois</p>
       <p style="font-size:12px;color:var(--texte-soft);margin-bottom:14px;line-height:1.6">Vous pouvez aussi coller des liens vers des fichiers déjà hébergés ailleurs (Drive, Dropbox...) plutôt que de les importer un par un — collez ici tous les liens d'un coup (un par ligne).</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
         <select class="field-input" id="bulk-link-type" style="width:160px">
@@ -711,7 +711,7 @@ function renderEdit() {
     </div>
 
     <div style="margin-bottom:40px">
-      <h3 style="font-family:'Marcellus',serif;font-size:19px;color:var(--bordeaux);margin-bottom:8px">Catégories de moments</h3>
+      <h3 style="font-family:'Poppins',serif;font-size:19px;color:var(--bordeaux);margin-bottom:8px">Catégories de moments</h3>
       <p style="font-size:12px;color:var(--texte-soft);margin-bottom:14px">Chaque événement a ses propres moments — adaptez librement cette liste (ex: "Henné", "Cravate", "Coupe du gâteau"...).</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
         ${c.categories.map(cat => `
@@ -729,7 +729,7 @@ function renderEdit() {
 
     <div style="margin-bottom:40px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-        <h3 style="font-family:'Marcellus',serif;font-size:19px;color:var(--bordeaux)">Photos</h3>
+        <h3 style="font-family:'Poppins',serif;font-size:19px;color:var(--bordeaux)">Photos</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-outline" data-action="pick-file" data-kind="photo-bulk" data-accept="image/*" data-multiple="1">${ic.folder} Importer des photos</button>
           <button class="btn btn-outline" data-action="add-photo">${ic.plus} Ajouter un lien</button>
@@ -743,7 +743,7 @@ function renderEdit() {
     ${repeatSection("Vidéos", "video", videoRows)}
     <div style="margin-bottom:40px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:10px">
-        <h3 style="font-family:'Marcellus',serif;font-size:19px;color:var(--bordeaux)">Livre d'or audio <span style="font-size:13px;color:var(--texte-soft)">(${c.messages.length})</span></h3>
+        <h3 style="font-family:'Poppins',serif;font-size:19px;color:var(--bordeaux)">Livre d'or audio <span style="font-size:13px;color:var(--texte-soft)">(${c.messages.length})</span></h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-outline" data-action="pick-file" data-kind="audio-bulk" data-accept="${AUDIO_ACCEPT}" data-multiple="1" ${state.uploading ? "disabled" : ""}>${ic.folder} Importer des audios</button>
           <button class="btn btn-outline" data-action="pick-file" data-kind="audio-bulk" data-accept="${ZIP_ACCEPT}" data-multiple="1" ${state.uploading ? "disabled" : ""}>${ic.folder} Importer un .zip</button>
@@ -788,8 +788,8 @@ function renderPublicGate() {
     <div style="max-width:420px;width:100%">
       <img src="${LOGO_SRC}" alt="Yalm Events" style="width:84px;height:84px;border-radius:50%;margin:0 auto 26px;display:block">
       <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--beige);opacity:.7;margin-bottom:18px">Coffret numérique souvenir</p>
-      <h1 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,5vw,40px);color:var(--blanc);margin-bottom:14px;line-height:1.25">Retrouvez votre<br>espace souvenir</h1>
-      <p style="font-family:'Marcellus',serif;font-size:17px;color:var(--beige);opacity:.85;margin-bottom:40px">Entrez l'identifiant et le code fournis par Yalm Events</p>
+      <h1 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,5vw,40px);color:var(--blanc);margin-bottom:14px;line-height:1.25">Retrouvez votre<br>espace souvenir</h1>
+      <p style="font-family:'Poppins',serif;font-size:17px;color:var(--beige);opacity:.85;margin-bottom:40px">Entrez l'identifiant et le code fournis par Yalm Events</p>
       <form id="public-gate-form" style="display:flex;flex-direction:column;gap:14px;align-items:center">
         <input id="public-gate-username" placeholder="Votre identifiant" style="width:100%;max-width:280px;text-align:center;background:transparent;border:1px solid ${p.error?'#D98787':'rgba(255,255,255,.35)'};border-radius:2px;padding:13px 16px;color:var(--blanc);font-size:15px;letter-spacing:1px">
         <input id="public-gate-code" placeholder="Votre code" style="width:100%;max-width:280px;text-align:center;background:transparent;border:1px solid ${p.error?'#D98787':'rgba(255,255,255,.35)'};border-radius:2px;padding:13px 16px;color:var(--blanc);font-size:15px;letter-spacing:3px">
@@ -815,7 +815,7 @@ function renderPreview() {
       <div style="max-width:420px;width:100%">
         <img src="${LOGO_SRC}" alt="Yalm Events" style="width:84px;height:84px;border-radius:50%;margin:0 auto 26px;display:block">
         <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--beige);opacity:.7;margin-bottom:18px">Coffret numérique souvenir</p>
-        <h1 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,5vw,40px);color:var(--blanc);margin-bottom:40px;line-height:1.25">Bienvenue dans votre<br>espace souvenir</h1>
+        <h1 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,5vw,40px);color:var(--blanc);margin-bottom:40px;line-height:1.25">Bienvenue dans votre<br>espace souvenir</h1>
         <form id="gate-form" style="display:flex;flex-direction:column;gap:14px;align-items:center">
           <label style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--beige);opacity:.75">Entrez votre identifiant et votre code d'accès</label>
           <input id="gate-username" placeholder="Votre identifiant" style="width:100%;max-width:280px;text-align:center;background:transparent;border:1px solid ${p.codeError?'#D98787':'rgba(255,255,255,.35)'};border-radius:2px;padding:13px 16px;color:var(--blanc);font-size:15px;letter-spacing:1px">
@@ -835,7 +835,7 @@ function renderPreview() {
     <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px">
       <button data-action="nav" data-view="home" style="background:none;border:none;display:flex;align-items:center;gap:12px">
         <img src="${LOGO_SRC}" alt="" style="height:34px;width:34px;object-fit:cover;border-radius:50%">
-        <span style="font-family:'Marcellus',serif;font-size:19px;color:var(--bordeaux)">${esc(c.names)}</span>
+        <span style="font-family:'Poppins',serif;font-size:19px;color:var(--bordeaux)">${esc(c.names)}</span>
       </button>
       <div class="nav-links">
         ${navItems.map(([id,label])=>`<button data-action="nav" data-view="${id}" style="background:none;border:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:4px 0;color:${p.view===id?'var(--bordeaux)':'var(--texte-soft)'};border-bottom:1px solid ${p.view===id?'var(--bordeaux)':'transparent'}">${label}</button>`).join("")}
@@ -879,15 +879,15 @@ function renderHome(c) {
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,15,31,.15) 0%,rgba(61,15,31,.55) 100%)"></div>
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
         <p style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--beige);margin-bottom:22px">Votre histoire, précieusement conservée.</p>
-        <h1 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(38px,7vw,68px);color:var(--blanc);margin-bottom:18px">${esc(c.names)}</h1>
-        <p style="font-family:'Marcellus',serif;font-style:italic;font-size:20px;color:var(--beige);margin-bottom:44px">${esc(c.date)} — ${esc(c.location)}</p>
+        <h1 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(38px,7vw,68px);color:var(--blanc);margin-bottom:18px">${esc(c.names)}</h1>
+        <p style="font-family:'Poppins',serif;font-style:italic;font-size:20px;color:var(--beige);margin-bottom:44px">${esc(c.date)} — ${esc(c.location)}</p>
         <button data-action="nav" data-view="photos" style="background:transparent;border:1px solid var(--blanc);color:var(--blanc);padding:15px 36px;font-size:12px;letter-spacing:2px;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px">Découvrir vos souvenirs ${ic.arrowRight}</button>
       </div>
     </div>
     <section style="max-width:1180px;margin:0 auto;padding:110px 24px">
       <div style="text-align:center;margin-bottom:64px">
         <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bordeaux);opacity:.7;margin-bottom:14px">Le coffret</p>
-        <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Vos souvenirs</h2>
+        <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Vos souvenirs</h2>
       </div>
       <div class="dash-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
         ${cards.map(cd => `
@@ -896,7 +896,7 @@ function renderHome(c) {
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,15,31,0) 40%,rgba(61,15,31,.85) 100%)"></div>
           <div style="position:absolute;left:28px;bottom:28px;right:28px;color:var(--blanc)">
             <div style="margin-bottom:12px;opacity:.9">${cd.ic}</div>
-            <h3 style="font-family:'Marcellus',serif;font-weight:400;font-size:26px;margin-bottom:6px">${cd.label}</h3>
+            <h3 style="font-family:'Poppins',serif;font-weight:400;font-size:26px;margin-bottom:6px">${cd.label}</h3>
             <p style="font-size:13px;opacity:.85;margin-bottom:18px">${cd.count}</p>
             <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px">Découvrir</span>
           </div>
@@ -914,7 +914,7 @@ function renderHome(c) {
       <img src="${esc(c.final)}" alt="" style="width:100%;height:100%;object-fit:cover">
       <div style="position:absolute;inset:0;background:rgba(61,15,31,.55)"></div>
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
-        <p style="font-family:'Marcellus',serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--blanc);line-height:1.6;margin-bottom:24px">Une journée passe vite.<br>Les souvenirs, eux, restent.</p>
+        <p style="font-family:'Poppins',serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--blanc);line-height:1.6;margin-bottom:24px">Une journée passe vite.<br>Les souvenirs, eux, restent.</p>
         <p style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--beige)">Merci de nous avoir confié votre histoire</p>
       </div>
     </div>
@@ -938,7 +938,7 @@ function transferBlock(c, dark) {
 }
 
 function emptySection(iconSvg, text) {
-  return `<div style="padding:120px 24px;text-align:center"><div style="color:var(--beige-dark);margin-bottom:16px">${iconSvg}</div><p style="font-family:'Marcellus',serif;font-style:italic;font-size:19px;color:var(--texte-soft)">${text}</p></div>`;
+  return `<div style="padding:120px 24px;text-align:center"><div style="color:var(--beige-dark);margin-bottom:16px">${iconSvg}</div><p style="font-family:'Poppins',serif;font-style:italic;font-size:19px;color:var(--texte-soft)">${text}</p></div>`;
 }
 
 function renderPhotos(c) {
@@ -955,12 +955,12 @@ function renderPhotos(c) {
   <div style="max-width:1180px;margin:0 auto;padding:70px 24px 110px">
     <header style="text-align:center;margin-bottom:48px">
       <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bordeaux);opacity:.7;margin-bottom:14px">Galerie</p>
-      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin-bottom:22px">Photos</h2>
+      <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin-bottom:22px">Photos</h2>
       <button class="btn btn-primary" data-action="zip-photos">${ic.download} Télécharger toutes les photos</button>
     </header>
     ${favs.length > 0 ? `
     <div style="margin-bottom:56px">
-      <h3 style="font-family:'Marcellus',serif;font-style:italic;font-size:22px;color:var(--bordeaux);margin-bottom:18px;display:flex;align-items:center;gap:8px">${ic.heart(true)} Les coups de cœur</h3>
+      <h3 style="font-family:'Poppins',serif;font-style:italic;font-size:22px;color:var(--bordeaux);margin-bottom:18px;display:flex;align-items:center;gap:8px">${ic.heart(true)} Les coups de cœur</h3>
       <div style="display:flex;gap:20px;overflow-x:auto;padding:10px 8px 18px">
         ${favs.map((x,i) => `<img class="polaroid" src="${esc(x.src)}" alt="" style="height:160px;border-radius:1px;flex-shrink:0;cursor:pointer;transform:rotate(${i%2?3:-3}deg)" data-action="open-lightbox" data-id="${x.id}">`).join("")}
       </div>
@@ -1006,7 +1006,7 @@ function renderVideos(c) {
     <div style="max-width:1180px;margin:0 auto">
       <header style="text-align:center;margin-bottom:56px">
         <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--beige);opacity:.75;margin-bottom:14px">Médiathèque</p>
-        <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,4vw,42px);color:var(--blanc);margin-bottom:22px">Vidéos</h2>
+        <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,4vw,42px);color:var(--blanc);margin-bottom:22px">Vidéos</h2>
         <button style="background:var(--blanc);color:var(--bordeaux);border:none;padding:13px 30px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px" data-action="zip-videos">${ic.download} Télécharger les vidéos</button>
       </header>
       <div class="video-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:26px">
@@ -1018,7 +1018,7 @@ function renderVideos(c) {
             <div class="play-circle" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--blanc);display:flex;align-items:center;justify-content:center;color:var(--blanc)">${ic.play}</div>
             <span style="position:absolute;bottom:10px;right:12px;color:var(--blanc);font-size:11px;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:20px">${esc(v.duration)}</span>
           </div>
-          <p style="font-family:'Marcellus',serif;font-size:18px;color:var(--blanc);margin-top:14px">${esc(v.title)}</p>
+          <p style="font-family:'Poppins',serif;font-size:18px;color:var(--blanc);margin-top:14px">${esc(v.title)}</p>
         </button>`).join("")}
       </div>
       ${transferBlock(c, true)}
@@ -1042,7 +1042,7 @@ function renderVideoModal(c) {
     </div>
     <div style="width:100%;max-width:920px;margin-top:14px;display:flex;justify-content:space-between;align-items:center">
       <div>
-        <p style="font-family:'Marcellus',serif;font-size:18px;color:var(--blanc)">${esc(v.title)}</p>
+        <p style="font-family:'Poppins',serif;font-size:18px;color:var(--blanc)">${esc(v.title)}</p>
         <p style="font-size:12px;color:var(--beige);opacity:.7">${esc(v.duration)}</p>
       </div>
       <div style="display:flex;gap:18px;color:var(--blanc)">${ic.share}${ic.download}</div>
@@ -1077,7 +1077,7 @@ function renderAudio(c) {
           <path d="M32 28c8 -6 12 -6 16 0l4 6c2 4 1 7 -2 10l-3 3c3 8 9 14 17 17l3 -3c3 -3 6 -4 10 -2l6 4c6 4 6 8 0 16 -8 10 -26 4 -42 -12S22 38 32 28Z" fill="var(--bordeaux)" transform="translate(0,-2) scale(0.85) translate(9,9)"/>
         </svg>
       </div>
-      <h2 style="font-family:'Marcellus',serif;font-style:italic;font-size:clamp(24px,4vw,32px);margin-bottom:36px;line-height:1.5">Décrochez. Ils avaient<br>quelque chose à vous dire.</h2>
+      <h2 style="font-family:'Poppins',serif;font-style:italic;font-size:clamp(24px,4vw,32px);margin-bottom:36px;line-height:1.5">Décrochez. Ils avaient<br>quelque chose à vous dire.</h2>
       <button class="btn btn-primary" data-action="pick-up">${ic.phone} Décrocher</button>
     </div>`;
   }
@@ -1089,7 +1089,7 @@ function renderAudio(c) {
   <div class="fade-in-up" style="max-width:900px;margin:0 auto;padding:80px 24px 110px">
     <header style="text-align:center;margin-bottom:44px">
       <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bordeaux);opacity:.7;margin-bottom:14px">Livre d'or audio</p>
-      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin-bottom:22px">${msgs.length} messages pour vous</h2>
+      <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin-bottom:22px">${msgs.length} messages pour vous</h2>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
         <button style="background:var(--bordeaux);color:var(--blanc);border:none;padding:12px 24px;border-radius:30px;font-size:12px;display:flex;align-items:center;gap:8px" data-action="play-message" data-id="${firstPlayable.id}" data-continuous="1">${ic.list} Écouter tous les messages</button>
         <button style="background:transparent;color:var(--bordeaux);border:1px solid var(--bordeaux);padding:12px 24px;border-radius:30px;font-size:12px;display:flex;align-items:center;gap:8px" data-action="zip-audio">${ic.download} Télécharger tous les messages</button>
@@ -1102,7 +1102,7 @@ function renderAudio(c) {
         <div class="msg-row" style="background:var(--blanc);border:1px solid var(--beige-dark);border-radius:3px;padding:20px 22px;display:flex;align-items:center;gap:16px">
           <button data-action="play-message" data-id="${m.id}" data-continuous="0" id="play-btn-${m.id}" style="width:42px;height:42px;min-width:42px;border-radius:50%;background:var(--bordeaux);border:none;display:flex;align-items:center;justify-content:center;color:var(--blanc)">${playing?ic.pause:ic.play}</button>
           <div style="flex:1;min-width:0">
-            <p style="font-family:'Marcellus',serif;font-size:15px;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.name)}</p>
+            <p style="font-family:'Poppins',serif;font-size:15px;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.name)}</p>
             ${renderWaveform(1 + [...m.id].reduce((a,ch)=>a+ch.charCodeAt(0),0), m.id)}
           </div>
           <span id="time-${m.id}" style="font-size:12px;color:var(--texte-soft);min-width:34px;text-align:right">${fmtTime(m.duration||30)}</span>
@@ -1111,11 +1111,11 @@ function renderAudio(c) {
       }).join("")}
     </div>
     ${c.showQuotes === false ? "" : `<div style="text-align:center">
-      <h3 style="font-family:'Marcellus',serif;font-style:italic;font-size:24px;color:var(--bordeaux);margin-bottom:30px">Les mots qui resteront</h3>
+      <h3 style="font-family:'Poppins',serif;font-style:italic;font-size:24px;color:var(--bordeaux);margin-bottom:30px">Les mots qui resteront</h3>
       <div class="quotes-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
         ${(msgs.some(m => m.quote) ? msgs.filter(m => m.quote) : msgs).slice(0,3).map(m => `
         <div style="background:var(--beige);padding:26px 22px;border-radius:2px">
-          <p style="font-family:'Marcellus',serif;font-style:italic;font-size:17px;line-height:1.5;margin-bottom:14px">« ${esc(m.quote) || "..."} »</p>
+          <p style="font-family:'Poppins',serif;font-style:italic;font-size:17px;line-height:1.5;margin-bottom:14px">« ${esc(m.quote) || "..."} »</p>
           <p style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--texte-soft)">${esc(m.name)}</p>
         </div>`).join("")}
       </div>
@@ -1129,7 +1129,7 @@ function renderProducts(c) {
   <div style="max-width:1180px;margin:0 auto;padding:70px 24px 110px">
     <header style="text-align:center;margin-bottom:56px">
       <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bordeaux);opacity:.7;margin-bottom:14px">Pour prolonger le souvenir</p>
-      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Nos produits</h2>
+      <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Nos produits</h2>
     </header>
     <div class="dash-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
       ${c.products.map((pr,i) => `
@@ -1138,8 +1138,8 @@ function renderProducts(c) {
           <img src="${esc(pr.image || FALLBACK_VIDEO_THUMB)}" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
         </div>
         <div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1">
-          <p style="font-family:'Marcellus',serif;font-size:18px;color:var(--texte)">${esc(pr.name) || "Produit"}</p>
-          ${pr.price ? `<p style="font-family:'Marcellus',serif;font-style:italic;font-size:17px;color:var(--bordeaux)">${esc(pr.price)}</p>` : ""}
+          <p style="font-family:'Poppins',serif;font-size:18px;color:var(--texte)">${esc(pr.name) || "Produit"}</p>
+          ${pr.price ? `<p style="font-family:'Poppins',serif;font-style:italic;font-size:17px;color:var(--bordeaux)">${esc(pr.price)}</p>` : ""}
           ${pr.description ? `<p style="font-size:13px;color:var(--texte-soft);line-height:1.5;flex:1">${esc(pr.description)}</p>` : ""}
           ${pr.link ? `<a href="${esc(pr.link)}" target="_blank" rel="noreferrer" class="btn btn-primary" style="justify-content:center;text-decoration:none;margin-top:10px">Commander</a>` : ""}
         </div>
@@ -1159,12 +1159,12 @@ function renderDownloads(c) {
   <div style="max-width:760px;margin:0 auto;padding:80px 24px 120px">
     <header style="text-align:center;margin-bottom:48px">
       <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bordeaux);opacity:.7;margin-bottom:14px">Coffret complet</p>
-      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Vos téléchargements</h2>
+      <h2 style="font-family:'Poppins',serif;font-weight:400;font-size:clamp(28px,4vw,42px)">Vos téléchargements</h2>
     </header>
     <div>
       ${items.map(([label,sub,zipAction]) => `
       <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--beige-dark)">
-        <div><p style="font-family:'Marcellus',serif;font-size:17px">${label}</p><p style="font-size:12px;color:var(--texte-soft);margin-top:4px">${sub}</p></div>
+        <div><p style="font-family:'Poppins',serif;font-size:17px">${label}</p><p style="font-size:12px;color:var(--texte-soft);margin-top:4px">${sub}</p></div>
         <button class="btn btn-outline" data-action="${zipAction}">${ic.download} Télécharger</button>
       </div>`).join("")}
     </div>
