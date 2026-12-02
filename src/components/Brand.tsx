@@ -5,19 +5,24 @@ import { CONTACT_EMAIL, CONTACT_PHONE, SOCIAL_LINKS, phoneHref } from "@/lib/con
 /* Shared editorial pieces: hairline ornament, section titles, social links, wordmark and
    footer. */
 
+// A short hairline with a small diamond in its middle.
 export function Ornament({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
-  const color = tone === "light" ? "bg-cream/40" : "bg-ink/25";
-  return <span aria-hidden className={`mx-auto block h-px w-16 ${color} ${className}`} />;
+  const color = tone === "light" ? "text-cream/60" : "text-ink/45";
+  return (
+    <span aria-hidden className={`mx-auto flex w-32 items-center gap-3 ${color} ${className}`}>
+      <span className="h-px flex-1 bg-current" />
+      <span className="h-1.5 w-1.5 rotate-45 bg-current" />
+      <span className="h-px flex-1 bg-current" />
+    </span>
+  );
 }
 
-// Section heading: a small "N° 01 — Eyebrow" line over a large Bodoni title.
-// `align="left"` (default for pages) puts a hairline rule under the label row.
+// Section heading, always centred: small spaced eyebrow, title, ornament. (`align` and
+// `index` are accepted for older call sites but no longer change the look.)
 export function SectionTitle({
   eyebrow,
   title,
   tone = "dark",
-  index,
-  align = "center",
 }: {
   eyebrow: string;
   title: string;
@@ -27,26 +32,11 @@ export function SectionTitle({
 }) {
   const text = tone === "light" ? "text-cream" : "text-ink";
   const muted = tone === "light" ? "text-cream/60" : "text-ink/55";
-  const rule = tone === "light" ? "bg-cream/25" : "bg-ink/15";
-
-  if (align === "left") {
-    return (
-      <div className={text}>
-        <div className={`flex items-center gap-4 label-caps ${muted}`}>
-          {index && <span>N° {index}</span>}
-          <span>{eyebrow}</span>
-          <span className={`h-px flex-1 ${rule}`} />
-        </div>
-        <h2 className="mt-6 font-serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">{title}</h2>
-      </div>
-    );
-  }
-
   return (
     <div className="text-center">
       <p className={`label-caps ${muted}`}>{eyebrow}</p>
-      <h2 className={`mt-3 font-serif text-5xl leading-tight tracking-[-0.02em] sm:text-6xl ${text}`}>{title}</h2>
-      <Ornament tone={tone} className="mt-5" />
+      <h2 className={`mt-4 font-serif text-[clamp(2.2rem,5vw,3.4rem)] leading-tight ${text}`}>{title}</h2>
+      <Ornament tone={tone} className="mt-6" />
     </div>
   );
 }
@@ -97,7 +87,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
           rel="noreferrer"
           aria-label={`${s.name} — yalm.events`}
           title={`${s.name} — yalm.events`}
-          className="flex h-10 w-10 items-center justify-center border border-current/30 transition-colors hover:border-current"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current"
         >
           {SOCIAL_ICONS[s.name]}
         </a>
@@ -114,56 +104,44 @@ const FOOTER_LINKS = [
   { href: "/coffret", label: "Mon coffret" },
 ];
 
-// Footer: ink ground, large wordmark, three columns (pages, contact, socials), legal line.
+// Footer: bordeaux ground, everything centred: logo, page links, contact, socials, legal.
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-cream">
-      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
-        <Link href="/" className="inline-block">
-          <Logo tone="light" className="!w-36 sm:!w-44" />
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-5 py-16 text-center sm:px-8 sm:py-20">
+        <Link href="/">
+          <Logo tone="light" className="!w-36 sm:!w-40" />
         </Link>
-        <div className="mt-12 grid gap-10 border-t border-cream/15 pt-10 sm:grid-cols-3">
-          <div>
-            <p className="label-caps text-cream/50">Le site</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {FOOTER_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-cream/85 hover:text-cream">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="label-caps text-cream/50">Contact</p>
-            <div className="mt-4 flex flex-col gap-2 text-sm">
-              <a href={phoneHref(CONTACT_PHONE)} className="text-cream/85 hover:text-cream">
-                {CONTACT_PHONE}
-              </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-cream/85 hover:text-cream">
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-          </div>
-          <div>
-            <p className="label-caps text-cream/50">Nous suivre</p>
-            <SocialLinks className="mt-4" />
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-1 border-t border-cream/15 py-5 text-xs text-cream/50 sm:flex-row sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} YALM Events ·{" "}
-          <a href="/mentions-legales" className="hover:text-cream">
-            Mentions légales
-          </a>{" "}
-          ·{" "}
-          <a href="/cgv" className="hover:text-cream">
-            CGV
+        <Ornament tone="light" className="mt-8" />
+        <nav className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 label-caps text-cream/80">
+          {FOOTER_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-cream">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-8 flex flex-col gap-1 text-sm text-cream/80 sm:flex-row sm:gap-6">
+          <a href={phoneHref(CONTACT_PHONE)} className="hover:text-cream">
+            {CONTACT_PHONE}
           </a>
-        </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-cream">
+            {CONTACT_EMAIL}
+          </a>
+        </div>
+        <SocialLinks className="mt-8 justify-center" />
+      </div>
+      <div className="border-t border-cream/15">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-1 px-5 py-5 text-xs text-cream/50 sm:flex-row sm:justify-between sm:px-8">
+          <p>
+            © {new Date().getFullYear()} YALM Events ·{" "}
+            <a href="/mentions-legales" className="hover:text-cream">
+              Mentions légales
+            </a>{" "}
+            ·{" "}
+            <a href="/cgv" className="hover:text-cream">
+              CGV
+            </a>
+          </p>
           <p>Site réalisé par Dololka Agency</p>
         </div>
       </div>

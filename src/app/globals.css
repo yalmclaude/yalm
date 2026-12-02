@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
-/* Editorial layout in the brand colours: warm beige paper and deep bordeaux (`ink` is the
-   bordeaux text colour). Titles in Bodoni Moda, text and labels in Jost. Square corners,
-   hairline rules. */
+/* Simple luxury in the brand colours: warm beige paper and deep bordeaux (`ink` is the
+   bordeaux text colour). Titles in Marcellus, text and labels in Jost. */
 :root {
   --background: #f7ead5;
   --foreground: #4e0d15;
@@ -31,9 +30,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-bodoni);
+  --font-serif: var(--font-marcellus);
   --font-sans: var(--font-jost);
-  --font-script: var(--font-bodoni);
+  --font-script: var(--font-marcellus);
 }
 
 html {
@@ -44,7 +43,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-jost), "Jost", Arial, Helvetica, sans-serif;
-  font-weight: 400;
+  font-weight: 300;
 }
 
 h1,
@@ -52,16 +51,14 @@ h2,
 h3,
 h4,
 .font-serif {
-  font-family: var(--font-bodoni), "Bodoni Moda", Didot, serif;
+  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
   font-weight: 400;
 }
 
-/* Former brush-script accents become Bodoni italic. */
+/* Former brush-script accents use the title font. */
 .font-script {
-  font-family: var(--font-bodoni), "Bodoni Moda", Didot, serif;
-  font-style: italic;
+  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
   text-transform: none;
 }
 

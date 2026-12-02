@@ -1,75 +1,91 @@
 import Link from "next/link";
+import { Ornament, SectionTitle } from "@/components/Brand";
 
-// Home: a large Bodoni headline with the copy and CTAs next to a tall photo, then three
-// photo tiles leading to the main pages.
+// Home: a full-width photo with the title centred over it, then three centred "univers"
+// (photo, name, short line) leading to the main pages.
 
-const TILES = [
-  { href: "/prestations", title: "Nos prestations", img: "/galerie/photobooth-360.webp", alt: "Photobooth 360°" },
-  { href: "/formules", title: "Nos formules", img: "/galerie/miroir-photobooth-deco.webp", alt: "Miroir photobooth décoré" },
-  { href: "/comment-ca-marche", title: "Comment ça marche", img: "/galerie/miroir-et-livre-dor-audio.webp", alt: "Miroir photobooth et livre d'or audio" },
+const UNIVERS = [
+  {
+    href: "/prestations",
+    title: "Nos prestations",
+    text: "Photobooth, 360°, livre d'or audio, décoration et signalétique.",
+    img: "/galerie/photobooth-360.webp",
+    alt: "Photobooth 360°",
+  },
+  {
+    href: "/formules",
+    title: "Nos formules",
+    text: "Des offres réunies, ou votre formule composée sur mesure.",
+    img: "/galerie/miroir-photobooth-deco.webp",
+    alt: "Miroir photobooth décoré",
+  },
+  {
+    href: "/comment-ca-marche",
+    title: "Comment ça marche",
+    text: "De la réservation au jour J, en quelques étapes simples.",
+    img: "/galerie/miroir-et-livre-dor-audio.webp",
+    alt: "Miroir photobooth et livre d'or audio",
+  },
 ];
 
 export function HeroSection() {
   return (
     <>
-      <section className="bg-cream text-ink">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <h1 className="font-serif text-[clamp(3rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.03em]">
-              L&apos;art de
-              <br />
-              <em>célébrer</em>
-            </h1>
-            <p className="mt-8 max-w-md text-[1.02rem] leading-relaxed text-ink/75">
-              Photobooth, vidéo, décoration et signalétique sur mesure. Nous imaginons chaque détail pour que votre
-              jour reste gravé.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/formules" className="btn btn-primary">
-                Nos formules
-                <span className="btn-arrow" aria-hidden>
-                  →
-                </span>
-              </Link>
-              <Link href="/prestations" className="btn btn-ghost">
-                Nos prestations
-              </Link>
-            </div>
-          </div>
-
-          <div className="aspect-[4/5] overflow-hidden bg-beige-dark lg:col-span-6 lg:aspect-auto lg:min-h-[36rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/accueil-salle.webp"
-              alt="Salle de réception décorée : tables dressées, fleurs blanches et lustres"
-              width={1536}
-              height={1024}
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
+      <section className="relative flex min-h-[min(calc(100svh-4.5rem),50rem)] items-center justify-center overflow-hidden bg-ink text-cream">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/accueil-salle.webp"
+          alt=""
+          width={1536}
+          height={1024}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/40 to-black/55" />
+        <div className="relative mx-auto max-w-3xl px-5 py-24 text-center">
+          <p className="label-caps text-cream/80">Yalm Events</p>
+          <h1 className="mt-6 font-serif text-[clamp(2.6rem,7vw,5.2rem)] leading-[1.05]">
+            Créons ensemble vos moments inoubliables
+          </h1>
+          <Ornament tone="light" className="mt-8" />
+          <p className="mx-auto mt-8 max-w-xl text-[1.05rem] leading-relaxed text-cream/85">
+            Photobooth, vidéo, décoration et signalétique sur mesure pour vos mariages, anniversaires et
+            événements.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/formules" className="btn btn-cream">
+              Nos formules
+            </Link>
+            <Link href="/prestations" className="btn btn-outline-cream">
+              Nos prestations
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream pb-16 sm:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:grid-cols-3 sm:px-8">
-          {TILES.map((t) => (
-            <Link key={t.href} href={t.href} className="group relative block aspect-[4/3] overflow-hidden bg-ink sm:aspect-[4/5]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={t.img}
-                alt={t.alt}
-                loading="lazy"
-                className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-              />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/70 to-transparent px-6 pb-6 pt-20 text-cream">
-                <span className="font-serif text-3xl leading-tight">{t.title}</span>
-                <span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden>
-                  →
+      <section className="bg-cream py-20 text-ink sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <SectionTitle eyebrow="Découvrir" title="Nos univers" />
+          <div className="mt-14 grid gap-12 sm:grid-cols-3 sm:gap-8">
+            {UNIVERS.map((u) => (
+              <Link key={u.href} href={u.href} className="group block text-center">
+                <div className="aspect-[4/5] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={u.img}
+                    alt={u.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="mt-6 font-serif text-2xl">{u.title}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-ink/70">{u.text}</p>
+                <span className="mt-4 inline-block label-caps border-b border-ink/30 pb-1 transition-colors group-hover:border-ink">
+                  Découvrir
                 </span>
-              </span>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </>

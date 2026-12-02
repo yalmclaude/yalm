@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Jost, Marcellus } from "next/font/google";
 import "./globals.css";
 
-// Editorial pairing: Bodoni Moda for titles, Jost for text and labels.
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+// Marcellus (classical, refined capitals) for titles; Jost light for text and labels.
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
+  weight: "400",
 });
 
 const jost = Jost({
   variable: "--font-jost",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${bodoni.variable} ${jost.variable} h-full antialiased`}
+      className={`${marcellus.variable} ${jost.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

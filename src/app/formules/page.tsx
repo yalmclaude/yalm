@@ -26,7 +26,7 @@ export default async function FormulesPage() {
           {packs.length === 0 && !customFormula.enabled ? (
             <p className="mt-10 text-ink/75">Nos formules arrivent bientôt. Appelez-nous pour un devis sur mesure.</p>
           ) : (
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-14 flex flex-wrap justify-center gap-6 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.75rem)] lg:[&>*]:w-[calc(33.333%-1rem)]">
               {packs.map((pack) => (
                 <PackCard key={pack.id} pack={pack} />
               ))}

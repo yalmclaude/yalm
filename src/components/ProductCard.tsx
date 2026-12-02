@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
             Y
           </div>
         )}
-        <div className="border-b border-ink/15 py-4">
+        <div className="pt-5 text-center">
           <h4 className="font-serif text-2xl text-ink/70">{product.name}</h4>
           <p className="mt-2 label-caps text-ink/50">Bientôt de retour</p>
         </div>
@@ -66,15 +66,10 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
       ) : (
         <div className="flex aspect-[4/5] w-full items-center justify-center bg-ink font-serif text-4xl text-cream">Y</div>
       )}
-      <div className="border-b border-ink/15 py-4 transition-colors group-hover:border-ink">
-        <div className="flex items-baseline justify-between gap-4">
-          <h4 className="font-serif text-2xl leading-tight tracking-[-0.01em]">{product.name}</h4>
-          <span className="shrink-0 text-sm font-medium">{price}</span>
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-4 text-xs text-ink/55">
-          <span>{terms}</span>
-          <span className="label-caps text-ink/0 transition-colors group-hover:text-ink">Découvrir →</span>
-        </div>
+      <div className="pt-5 text-center">
+        <h4 className="font-serif text-2xl leading-tight">{product.name}</h4>
+        <p className="mt-2 text-sm">{price}</p>
+        <p className="mt-1 text-xs text-ink/55">{terms}</p>
       </div>
     </Link>
   );
