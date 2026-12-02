@@ -1,14 +1,16 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/HeroSection";
+import { SiteFooter } from "@/components/Brand";
 
-// Home: one composed screen (no scrolling on computers): header, then the hero.
+// Home: the hero fills the first screen under the header, then the footer.
 export default function HomePage() {
   return (
-    <div className="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+    <>
       <SiteHeader />
-      <main className="flex flex-1 flex-col bg-cream">
+      <main className="flex min-h-[calc(100svh-4.5rem)] flex-col bg-cream">
         <HeroSection />
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }

@@ -13,7 +13,7 @@ export function ProductGallery({ images, alt }: { images: { url: string }[]; alt
       <img
         src={images[activeIndex].url}
         alt={alt}
-        className="aspect-[4/5] w-full rounded-t-full object-cover"
+        className="aspect-[4/5] w-full rounded-[1.75rem] object-cover"
       />
       {images.length > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto">
