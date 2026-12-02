@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Italiana, Poppins } from "next/font/google";
 import "./globals.css";
+import { CursorEffects } from "@/components/CursorEffects";
 
 // Italiana (fine, high-contrast display) for titles; Poppins light for text and labels.
 const italiana = Italiana({
@@ -42,6 +43,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <CursorEffects />
       </body>
     </html>
   );
