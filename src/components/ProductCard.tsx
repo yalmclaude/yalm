@@ -5,19 +5,17 @@ import type { Product } from "@prisma/client";
 
 type ProductWithImages = Product & { images: { url: string }[] };
 
-// Every photo fills the same softly rounded 4:5 frame (cropped to fit), so all cards line
-// up; the inner layer drifts with scroll (data-img-parallax) and zooms on hover, when a
-// thin cream inset frame (a passe-partout) also draws in.
+// Every photo fills the same square-cornered 4:5 frame (cropped to fit), so all cards
+// line up; it zooms slightly on hover.
 function FramedPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] bg-beige-dark">
-      <div data-img-parallax className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />
-      </div>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-3 rounded-[0.9rem] border border-cream/80 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] scale-[1.04] group-hover:scale-100 group-hover:opacity-100"
+    <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige-dark">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${className}`}
       />
     </div>
   );
@@ -43,21 +41,17 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
 
   if (!product.isAvailable) {
     return (
-      <div>
-        <div className="opacity-60">
-          {coverUrl ? (
-            <FramedPhoto src={coverUrl} alt={product.name} className="grayscale" />
-          ) : (
-            <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[1.25rem] bg-beige-dark text-3xl text-bordeaux/40">
-              ✦
-            </div>
-          )}
-          <div className="pt-5">
-            <h4 className="font-serif text-2xl text-bordeaux/60">{product.name}</h4>
-            <span className="mt-3 inline-block rounded-full bg-beige-dark px-3 py-1.5 text-[0.7rem] uppercase tracking-wide text-bordeaux/60">
-              Bientôt de retour
-            </span>
+      <div className="opacity-60">
+        {coverUrl ? (
+          <FramedPhoto src={coverUrl} alt={product.name} className="grayscale" />
+        ) : (
+          <div className="flex aspect-[4/5] w-full items-center justify-center bg-beige-dark font-serif text-3xl text-ink/30">
+            Y
           </div>
+        )}
+        <div className="border-b border-ink/15 py-4">
+          <h4 className="font-serif text-2xl text-ink/70">{product.name}</h4>
+          <p className="mt-2 label-caps text-ink/50">Bientôt de retour</p>
         </div>
       </div>
     );
@@ -66,36 +60,22 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
   const { price, terms } = priceLine(product);
 
   return (
-    <div>
-      <Link href={`/produits/${product.slug}`} className="group block">
-        <div className="relative">
-          {coverUrl ? (
-            <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.97]">
-              <div className="[&_img]:transition-transform [&_img]:duration-[1.2s] [&_img]:ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:[&_img]:scale-110">
-                <FramedPhoto src={coverUrl} alt={product.name} />
-              </div>
-            </div>
-          ) : (
-            <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-bordeaux to-bordeaux-light text-4xl text-beige transition-transform duration-700 group-hover:scale-[0.97]">
-              ✦
-            </div>
-          )}
-          {/* "Découvrir" pill rising on hover */}
-          <span className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 translate-y-4 rounded-full bg-cream px-5 py-2.5 label-caps text-bordeaux opacity-0 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
-            Découvrir →
-          </span>
+    <Link href={`/produits/${product.slug}`} className="group block text-ink">
+      {coverUrl ? (
+        <FramedPhoto src={coverUrl} alt={product.name} />
+      ) : (
+        <div className="flex aspect-[4/5] w-full items-center justify-center bg-ink font-serif text-4xl text-cream">Y</div>
+      )}
+      <div className="border-b border-ink/15 py-4 transition-colors group-hover:border-ink">
+        <div className="flex items-baseline justify-between gap-4">
+          <h4 className="font-serif text-2xl leading-tight tracking-[-0.01em]">{product.name}</h4>
+          <span className="shrink-0 text-sm font-medium">{price}</span>
         </div>
-        <div className="pt-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h4 className="font-serif text-2xl leading-tight text-bordeaux">{product.name}</h4>
-            <span className="shrink-0 font-semibold text-bordeaux">{price}</span>
-          </div>
-          <div className="mt-3 flex items-center gap-3">
-            <span className="h-px flex-1 origin-left bg-bordeaux/20 transition-transform duration-700 group-hover:scale-x-110 group-hover:bg-bordeaux/50" />
-            <span className="text-right text-xs text-bordeaux/55">{terms}</span>
-          </div>
+        <div className="mt-2 flex items-center justify-between gap-4 text-xs text-ink/55">
+          <span>{terms}</span>
+          <span className="label-caps text-ink/0 transition-colors group-hover:text-ink">Découvrir →</span>
         </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   );
 }

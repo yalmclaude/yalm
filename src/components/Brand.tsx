@@ -1,25 +1,17 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, CONTACT_PHONE, SOCIAL_LINKS, phoneHref } from "@/lib/contact";
-import { SplitWords } from "@/components/motion/SplitWords";
 
-/* Shared pieces of the brand banner look: the "line ✷ line" divider, the white line icons,
-   section titles with a brush-script headline, and the footer. */
+/* Shared editorial pieces: hairline ornament, section titles, social links, wordmark and
+   footer. */
 
 export function Ornament({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
-  const color = tone === "light" ? "text-cream" : "text-bordeaux";
-  return (
-    <div className={`flex items-center justify-center gap-3 ${color} ${className}`} aria-hidden>
-      <span className="h-px w-full max-w-[11rem] bg-gradient-to-l from-current to-transparent opacity-80" />
-      <svg width="16" height="16" className="shrink-0" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 0l1.6 8.4L22 6l-6.4 6L22 18l-8.4-2.4L12 24l-1.6-8.4L2 18l6.4-6L2 6l8.4 2.4z" />
-      </svg>
-      <span className="h-px w-full max-w-[11rem] bg-gradient-to-r from-current to-transparent opacity-80" />
-    </div>
-  );
+  const color = tone === "light" ? "bg-cream/40" : "bg-ink/25";
+  return <span aria-hidden className={`mx-auto block h-px w-16 ${color} ${className}`} />;
 }
 
-// Section heading. Centered (with the ✷ ornament) by default; the homepage uses the
-// editorial variant: a numbered rule that draws in, then an oversized script title.
+// Section heading: a small "N° 01 — Eyebrow" line over a large Bodoni title.
+// `align="left"` (default for pages) puts a hairline rule under the label row.
 export function SectionTitle({
   eyebrow,
   title,
@@ -33,23 +25,19 @@ export function SectionTitle({
   index?: string;
   align?: "center" | "left";
 }) {
-  const text = tone === "light" ? "text-cream" : "text-bordeaux";
-  const muted = tone === "light" ? "text-cream/60" : "text-bordeaux/55";
+  const text = tone === "light" ? "text-cream" : "text-ink";
+  const muted = tone === "light" ? "text-cream/60" : "text-ink/55";
+  const rule = tone === "light" ? "bg-cream/25" : "bg-ink/15";
 
   if (align === "left") {
     return (
       <div className={text}>
         <div className={`flex items-center gap-4 label-caps ${muted}`}>
-          {index && <span>({index})</span>}
-          <span data-line className="h-px flex-1 bg-current opacity-40" />
+          {index && <span>N° {index}</span>}
           <span>{eyebrow}</span>
+          <span className={`h-px flex-1 ${rule}`} />
         </div>
-        <h2
-          data-split
-          className="font-script mt-4 text-[clamp(4.2rem,11vw,10rem)] leading-[0.95] -tracking-[0.01em]"
-        >
-          <SplitWords text={title} />
-        </h2>
+        <h2 className="mt-6 font-serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">{title}</h2>
       </div>
     );
   }
@@ -57,97 +45,19 @@ export function SectionTitle({
   return (
     <div className="text-center">
       <p className={`label-caps ${muted}`}>{eyebrow}</p>
-      <h2 data-split className={`font-script mt-1 text-6xl leading-tight sm:text-7xl ${text}`}>
-        <SplitWords text={title} />
-      </h2>
-      <Ornament tone={tone} className="mt-3" />
+      <h2 className={`mt-3 font-serif text-5xl leading-tight tracking-[-0.02em] sm:text-6xl ${text}`}>{title}</h2>
+      <Ornament tone={tone} className="mt-5" />
     </div>
   );
 }
 
-const iconProps = {
-  width: 52,
-  height: 52,
-  viewBox: "0 0 48 48",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.6,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
-const SERVICES: { label: string; icon: ReactNode }[] = [
-  {
-    label: "Vidéo",
-    icon: (
-      <svg {...iconProps}>
-        <circle cx="15" cy="13" r="6" />
-        <circle cx="28" cy="12" r="7" />
-        <rect x="6" y="20" width="27" height="17" rx="2" />
-        <rect x="10" y="24" width="10" height="5" rx="1" />
-        <path d="M33 25l9-5v17l-9-5" />
-      </svg>
-    ),
-  },
-  {
-    label: "Photobooth, box photo…",
-    icon: (
-      <svg {...iconProps}>
-        <rect x="17" y="4" width="14" height="16" rx="2" />
-        <circle cx="24" cy="10" r="3" />
-        <path d="M20 16h8M24 20v6M24 26l-9 18M24 26l9 18M24 26v18" />
-      </svg>
-    ),
-  },
-  {
-    label: "Décoration personnalisée",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M9 44V22a15 15 0 0 1 30 0v22" />
-        <path d="M9 22c4 4 6 12 4 22M39 22c-4 4-6 12-4 22" />
-        <path d="M12 44h-6M42 44h-6" />
-        <circle cx="13" cy="13" r="2" />
-        <circle cx="16" cy="10" r="1.5" />
-      </svg>
-    ),
-  },
-  {
-    label: "Personnalisation sur mesure",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M33 6l9 9L18 39l-11 3 3-11z" />
-        <path d="M28 11l9 9M10 31l7 7" />
-      </svg>
-    ),
-  },
-  {
-    label: "Photographie",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M6 16a3 3 0 0 1 3-3h7l3-4h10l3 4h7a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" />
-        <circle cx="24" cy="26" r="8" />
-        <circle cx="24" cy="26" r="4" />
-        <path d="M36 18h2" />
-      </svg>
-    ),
-  },
-];
-
-export function ServiceIcons() {
+// Typographic wordmark: YALM in Bodoni with a small spaced EVENTS.
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <ul className="grid grid-cols-2 gap-y-7 text-cream sm:flex sm:items-start sm:justify-center">
-      {SERVICES.map((s, i) => (
-        <li
-          key={s.label}
-          className={`flex flex-col items-center gap-3 px-2 text-center sm:min-w-0 sm:flex-1 ${
-            i > 0 ? "sm:border-l sm:border-cream/70" : ""
-          } ${i === SERVICES.length - 1 ? "col-span-2" : ""}`}
-        >
-          {s.icon}
-          <span className="label-caps max-w-[9rem] leading-snug !text-[0.62rem] !tracking-[0.06em] lg:!text-[0.72rem] lg:!tracking-[0.12em]">{s.label}</span>
-        </li>
-      ))}
-    </ul>
+    <span className={`inline-flex items-baseline gap-2 leading-none ${className}`}>
+      <span className="font-serif text-[1.9em] tracking-[0.12em]">YALM</span>
+      <span className="label-caps !text-[0.55em] !tracking-[0.4em] opacity-70">Events</span>
+    </span>
   );
 }
 
@@ -172,10 +82,11 @@ export const SOCIAL_ICONS: Record<string, ReactNode> = {
   ),
 };
 
-// Social links as round outlined icons, shared by the footer and the contact page.
+
+// Social links as small square outlined icons, shared by the footer and the contact page.
 export function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
+    <div className={`flex items-center gap-2 ${className}`}>
       {SOCIAL_LINKS.map((s) => (
         <a
           key={s.name}
@@ -184,7 +95,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
           rel="noreferrer"
           aria-label={`${s.name} — yalm.events`}
           title={`${s.name} — yalm.events`}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-current/35 transition-colors hover:border-current"
+          className="flex h-10 w-10 items-center justify-center border border-current/30 transition-colors hover:border-current"
         >
           {SOCIAL_ICONS[s.name]}
         </a>
@@ -193,37 +104,64 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
-// Footer: a plain bordeaux band with the logo, contact details, socials and legal links.
+const FOOTER_LINKS = [
+  { href: "/prestations", label: "Prestations" },
+  { href: "/formules", label: "Formules" },
+  { href: "/comment-ca-marche", label: "Comment ça marche" },
+  { href: "/contact", label: "Contact" },
+  { href: "/coffret", label: "Mon coffret" },
+];
+
+// Footer: ink ground, large wordmark, three columns (pages, contact, socials), legal line.
 export function SiteFooter() {
   return (
-    <footer className="bg-bordeaux text-cream">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-3 sm:items-center sm:px-8">
-        <a href="/" className="w-fit">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-cream.png" alt="YALM Events" width={1200} height={668} className="h-auto w-32" />
-        </a>
-        <div className="flex flex-col gap-1.5 text-sm sm:items-center">
-          <a href={phoneHref(CONTACT_PHONE)} className="hover:underline">
-            {CONTACT_PHONE}
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
-            {CONTACT_EMAIL}
-          </a>
+    <footer className="bg-ink text-cream">
+      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
+        <Link href="/" className="inline-block text-[clamp(1.6rem,4vw,2.6rem)]">
+          <Wordmark />
+        </Link>
+        <div className="mt-12 grid gap-10 border-t border-cream/15 pt-10 sm:grid-cols-3">
+          <div>
+            <p className="label-caps text-cream/50">Le site</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {FOOTER_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-cream/85 hover:text-cream">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="label-caps text-cream/50">Contact</p>
+            <div className="mt-4 flex flex-col gap-2 text-sm">
+              <a href={phoneHref(CONTACT_PHONE)} className="text-cream/85 hover:text-cream">
+                {CONTACT_PHONE}
+              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-cream/85 hover:text-cream">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
+          <div>
+            <p className="label-caps text-cream/50">Nous suivre</p>
+            <SocialLinks className="mt-4" />
+          </div>
         </div>
-        <SocialLinks className="sm:justify-end" />
       </div>
-      <div className="border-t border-cream/15">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-xs text-cream/60 sm:flex-row sm:justify-between sm:px-8">
-          <p>
-            © {new Date().getFullYear()} YALM Events ·{" "}
-            <a href="/mentions-legales" className="hover:text-cream">
-              Mentions légales
-            </a>{" "}
-            ·{" "}
-            <a href="/cgv" className="hover:text-cream">
-              CGV
-            </a>
-          </p>
+      <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col gap-1 border-t border-cream/15 py-5 text-xs text-cream/50 sm:flex-row sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} YALM Events ·{" "}
+          <a href="/mentions-legales" className="hover:text-cream">
+            Mentions légales
+          </a>{" "}
+          ·{" "}
+          <a href="/cgv" className="hover:text-cream">
+            CGV
+          </a>
+        </p>
           <p>Site réalisé par Dololka Agency</p>
         </div>
       </div>

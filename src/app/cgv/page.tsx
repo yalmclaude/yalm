@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 function Article({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section className="mt-9">
-      <h2 className="font-serif text-2xl text-bordeaux">
+      <h2 className="font-serif text-2xl text-ink">
         Article {n} — {title}
       </h2>
-      <div className="mt-3 space-y-2 text-sm leading-relaxed text-bordeaux/80">{children}</div>
+      <div className="mt-3 space-y-2 text-sm leading-relaxed text-ink/80">{children}</div>
     </section>
   );
 }
@@ -39,7 +39,7 @@ export default function CgvPage() {
       <main className="flex-1 bg-background">
         <div className="mx-auto max-w-3xl px-6 py-14">
           <SectionTitle eyebrow="Informations" title="Conditions générales de vente" />
-          <p className="mt-6 text-center text-xs text-bordeaux/55">Version en vigueur au {r.updatedAt}</p>
+          <p className="mt-6 text-center text-xs text-ink/55">Version en vigueur au {r.updatedAt}</p>
 
           <Article n={1} title="Objet et documents contractuels">
             <p>

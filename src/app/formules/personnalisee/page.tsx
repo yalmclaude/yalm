@@ -40,7 +40,7 @@ export default async function CustomFormulaPage() {
       <main className="flex-1 bg-background">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <SectionTitle eyebrow="Sur mesure" title="Votre formule personnalisée" />
-          <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-bordeaux/70">
+          <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
             Composez votre formule avec au moins {settings.minItems} prestations, à un tarif avantageux. Choisissez vos
             options, puis réservez votre date.
           </p>

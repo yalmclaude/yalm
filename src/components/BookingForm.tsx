@@ -110,15 +110,15 @@ export function BookingForm({
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-lg border border-bordeaux/20 bg-background px-3.5 py-2.5 text-sm text-bordeaux placeholder:text-bordeaux/40 focus:border-bordeaux focus:outline-none";
-  const labelClass = "block text-sm font-medium text-bordeaux/80";
+    "mt-1.5 w-full border border-ink/20 bg-background px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-ink focus:outline-none";
+  const labelClass = "block text-sm font-medium text-ink/80";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-lg border border-bordeaux/15 bg-cream-light p-7 shadow-[0_12px_30px_rgba(74,16,21,0.1)]"
+      className="space-y-4 border border-ink/15 bg-cream-light p-7 shadow-[0_12px_30px_rgba(74,16,21,0.1)]"
     >
-      <h3 className="font-serif text-xl text-bordeaux">{title}</h3>
+      <h3 className="font-serif text-xl text-ink">{title}</h3>
 
       <div>
         <label className={labelClass}>Date de l&apos;événement</label>
@@ -130,7 +130,7 @@ export function BookingForm({
           onChange={(e) => setEventDate(e.target.value)}
           className={inputClass}
         />
-        {checkingAvailability && <p className="mt-1.5 text-xs text-bordeaux/60">Vérification de la disponibilité…</p>}
+        {checkingAvailability && <p className="mt-1.5 text-xs text-ink/60">Vérification de la disponibilité…</p>}
         {!buying && !checkingAvailability && remaining !== null && (
           <p className={`mt-1.5 text-xs ${isSoldOut ? "text-red-600" : "text-green-700"}`}>
             {isSoldOut ? "Indisponible à cette date" : `${remaining} disponible(s) à cette date`}
@@ -175,14 +175,14 @@ export function BookingForm({
                   type="button"
                   onClick={() => setMode(value)}
                   aria-pressed={active}
-                  className={`rounded-lg border px-3 py-2.5 text-center transition-colors ${
+                  className={` border px-3 py-2.5 text-center transition-colors ${
                     active
-                      ? "border-bordeaux bg-bordeaux text-cream"
-                      : "border-bordeaux/20 bg-background text-bordeaux hover:border-bordeaux"
+                      ? "border-ink bg-ink text-cream"
+                      : "border-ink/20 bg-background text-ink hover:border-ink"
                   }`}
                 >
                   <span className="block text-sm font-semibold">{label}</span>
-                  <span className={`block text-xs ${active ? "text-cream/80" : "text-bordeaux/60"}`}>{price}</span>
+                  <span className={`block text-xs ${active ? "text-cream/80" : "text-ink/60"}`}>{price}</span>
                 </button>
               );
             })}
@@ -202,14 +202,14 @@ export function BookingForm({
                   type="button"
                   onClick={() => setDurationHours(d.hours)}
                   aria-pressed={active}
-                  className={`rounded-lg border px-3 py-2.5 text-center transition-colors ${
+                  className={` border px-3 py-2.5 text-center transition-colors ${
                     active
-                      ? "border-bordeaux bg-bordeaux text-cream"
-                      : "border-bordeaux/20 bg-background text-bordeaux hover:border-bordeaux"
+                      ? "border-ink bg-ink text-cream"
+                      : "border-ink/20 bg-background text-ink hover:border-ink"
                   }`}
                 >
                   <span className="block text-sm font-semibold">{formatHours(d.hours)}</span>
-                  <span className={`block text-xs ${active ? "text-cream/80" : "text-bordeaux/60"}`}>
+                  <span className={`block text-xs ${active ? "text-cream/80" : "text-ink/60"}`}>
                     {formatPrice(d.priceCents)}
                   </span>
                 </button>
@@ -230,7 +230,7 @@ export function BookingForm({
             placeholder="Ex. : Joyeux anniversaire Inès — 12 juin 2027"
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-bordeaux/55">
+          <p className="mt-1 text-xs text-ink/55">
             Prénoms, date, message… tel que vous voulez qu&apos;il apparaisse. Vous pourrez l&apos;ajuster avec nous avant
             l&apos;événement.
           </p>
@@ -289,7 +289,7 @@ export function BookingForm({
       <button
         type="submit"
         disabled={submitting || isSoldOut || exceedsStock || !eventDate || needsDuration || !acceptTerms}
-        className="w-full rounded-md bg-bordeaux px-4 py-3 label-caps text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux-light hover:shadow-[0_10px_20px_rgba(78,13,21,0.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+        className="w-full bg-ink px-4 py-3 label-caps text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
       >
         {submitting
           ? "Redirection vers le paiement…"

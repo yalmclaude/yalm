@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatPrice, parseDurationOptions, paymentTermsLabel, startingPriceCents } from "@/lib/format";
-import { SpinBadge, SplitPhotos } from "@/components/SpinBadge";
+import { SplitPhotos } from "@/components/SpinBadge";
 
 type PackCardProduct = { product: { name: string; images?: { url: string }[] }; quantity: number };
 
@@ -25,88 +25,70 @@ type PackCardData = {
   items: PackCardProduct[];
 };
 
+const CARD =
+  "group flex h-full flex-col border border-ink/15 bg-cream-light p-6 text-ink transition-colors duration-300 hover:border-ink sm:p-7";
+
 export function PackCard({ pack }: { pack: PackCardData }) {
+  const photos = packPhotos(pack);
+  const durations = parseDurationOptions(pack.durationOptions);
   return (
-    <div>
-      <Link
-        href={`/formules/${pack.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-bordeaux/15 bg-cream-light p-7 text-bordeaux transition-[color,border-color,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-0 before:-z-10 before:translate-y-[101%] before:rounded-[2rem] before:bg-bordeaux before:transition-transform before:duration-700 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-bordeaux hover:text-cream hover:before:translate-y-0 isolate"
-      >
-        {packPhotos(pack).length > 0 ? (
-          <SplitPhotos
-            urls={packPhotos(pack)}
-            alt={pack.name}
-            badgeId={`badge-pack-${pack.slug}`}
-            className="mb-6 rounded-[1.25rem]"
-            zoomOnHover
-          />
+    <Link href={`/formules/${pack.slug}`} className={CARD}>
+      {photos.length > 0 ? (
+        <SplitPhotos urls={photos} alt={pack.name} className="mb-6" zoomOnHover />
+      ) : (
+        <div className="mb-6 flex aspect-[4/3] items-center justify-center bg-ink font-serif text-5xl text-cream">Y</div>
+      )}
+      <p className="label-caps text-ink/50">Formule</p>
+      <h4 className="mt-2 font-serif text-3xl leading-tight tracking-[-0.01em]">{pack.name}</h4>
+      <p className="mt-3 text-sm leading-relaxed text-ink/65">{pack.description}</p>
+      {pack.items.length > 0 && (
+        <ul className="mt-5 space-y-1.5 border-t border-ink/10 pt-4 text-sm">
+          {pack.items.map((item, i) => (
+            <li key={i} className="flex items-baseline gap-3">
+              <span className="text-bordeaux">—</span>
+              {item.quantity > 1 ? `${item.quantity}× ` : ""}
+              {item.product.name}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex-1" />
+      <div className="mt-6 flex items-end justify-between border-t border-ink/15 pt-4">
+        {pack.quoteOnly ? (
+          <>
+            <span className="font-serif text-2xl">Sur devis</span>
+            <span className="text-xs text-ink/55">Appelez-nous</span>
+          </>
         ) : (
-          <div className="mb-6">
-            <SpinBadge id={`badge-pack-${pack.slug}`}>★</SpinBadge>
-          </div>
+          <>
+            <span className="font-serif text-2xl">
+              {durations.length > 0 && <span className="text-base italic">Dès </span>}
+              {formatPrice(startingPriceCents(pack.priceCents, durations))}
+            </span>
+            <span className="text-right text-xs text-ink/55">{paymentTermsLabel(pack.depositType, pack.depositValue)}</span>
+          </>
         )}
-        <h4 className="font-serif text-3xl leading-tight">
-          {pack.name}
-        </h4>
-        <p className="mt-2 text-sm opacity-75">{pack.description}</p>
-        {pack.items.length > 0 && (
-          <div className="mt-4">
-            <p className="label-caps opacity-60">Comprend</p>
-            <ul className="mt-2 space-y-1 text-sm">
-              {pack.items.map((item, i) => (
-                <li key={i} className="flex items-baseline gap-2">
-                  <span className="opacity-60">✦</span>
-                  {item.quantity > 1 ? `${item.quantity}× ` : ""}
-                  {item.product.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <div className="flex-1" />
-        <div className="mt-4 flex items-center justify-between border-t border-dashed border-current/25 pt-3.5">
-          {pack.quoteOnly ? (
-            <>
-              <span className="font-semibold">Sur devis</span>
-              <span className="text-right text-xs opacity-70">Appelez-nous</span>
-            </>
-          ) : (
-            <>
-              <span className="font-semibold">
-                {parseDurationOptions(pack.durationOptions).length > 0 && "Dès "}
-                {formatPrice(startingPriceCents(pack.priceCents, parseDurationOptions(pack.durationOptions)))}
-              </span>
-              <span className="text-right text-xs opacity-70">
-                {paymentTermsLabel(pack.depositType, pack.depositValue)}
-              </span>
-            </>
-          )}
-        </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   );
 }
 
 // Entry point to the "formule personnalisée" builder, shown alongside the ready-made formules.
 export function CustomFormulaCard({ minItems }: { minItems: number }) {
   return (
-    <div>
-      <Link
-        href="/formules/personnalisee"
-        className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-bordeaux/15 bg-cream-light p-7 text-bordeaux transition-[color,border-color,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-0 before:-z-10 before:translate-y-[101%] before:rounded-[2rem] before:bg-bordeaux before:transition-transform before:duration-700 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-bordeaux hover:text-cream hover:before:translate-y-0 isolate"
-      >
-        <div className="mb-6">
-          <SpinBadge id="badge-custom-formula" />
-        </div>
-        <h4 className="font-serif text-3xl leading-tight">Formule personnalisée</h4>
-        <p className="mt-2 flex-1 text-sm opacity-75">
-          Composez votre propre formule à partir de {minItems} prestations, à un tarif avantageux.
-        </p>
-        <div className="mt-4 flex items-center justify-between border-t border-dashed border-current/25 pt-3.5">
-          <span className="font-semibold">Sur mesure</span>
-          <span className="label-caps opacity-80 transition-transform group-hover:translate-x-1">Composer →</span>
-        </div>
-      </Link>
-    </div>
+    <Link href="/formules/personnalisee" className={`${CARD} !bg-ink !text-cream hover:!border-bordeaux`}>
+      <div className="mb-6 flex aspect-[4/3] items-center justify-center border border-cream/20">
+        <span className="font-serif text-4xl italic sm:text-5xl">sur mesure</span>
+      </div>
+      <p className="label-caps text-cream/55">À composer</p>
+      <h4 className="mt-2 font-serif text-3xl leading-tight tracking-[-0.01em]">Formule personnalisée</h4>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-cream/70">
+        Composez votre propre formule à partir de {minItems} prestations, à un tarif avantageux.
+      </p>
+      <div className="mt-6 flex items-end justify-between border-t border-cream/20 pt-4">
+        <span className="font-serif text-2xl">Sur mesure</span>
+        <span className="label-caps transition-transform group-hover:translate-x-1">Composer →</span>
+      </div>
+    </Link>
   );
 }

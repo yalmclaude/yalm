@@ -13,7 +13,7 @@ export function ProductGallery({ images, alt }: { images: { url: string }[]; alt
       <img
         src={images[activeIndex].url}
         alt={alt}
-        className="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-[0_30px_60px_-30px_rgba(78,13,21,0.45)]"
+        className="aspect-[4/5] w-full object-cover"
       />
       {images.length > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -21,8 +21,8 @@ export function ProductGallery({ images, alt }: { images: { url: string }[]; alt
             <button
               key={image.url + index}
               onClick={() => setActiveIndex(index)}
-              className={`h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${
-                index === activeIndex ? "border-bordeaux" : "border-transparent"
+              className={`h-16 w-16 flex-shrink-0 overflow-hidden border-2 transition-colors ${
+                index === activeIndex ? "border-ink" : "border-transparent"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

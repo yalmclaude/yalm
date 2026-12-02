@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -52,14 +53,14 @@ function ContactCard({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex items-center gap-5 rounded-2xl border border-bordeaux/15 bg-cream-light px-5 py-4 transition-colors hover:border-bordeaux"
+      className="group flex items-center gap-5 border border-ink/15 bg-cream-light px-5 py-4 transition-colors hover:border-ink"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-bordeaux text-cream">{icon}</span>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-cream">{icon}</span>
       <span className="min-w-0 flex-1">
-        <span className="block label-caps text-bordeaux/55">{label}</span>
-        <span className="mt-1 block truncate font-serif text-xl text-bordeaux sm:text-2xl">{value}</span>
+        <span className="block label-caps text-ink/55">{label}</span>
+        <span className="mt-1 block truncate font-serif text-xl text-ink sm:text-2xl">{value}</span>
       </span>
-      <span className="text-bordeaux/40 transition-colors group-hover:text-bordeaux" aria-hidden>
+      <span className="text-ink/40 transition-colors group-hover:text-ink" aria-hidden>
         →
       </span>
     </a>
@@ -70,20 +71,20 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-cream text-bordeaux">
+      <main className="flex-1 bg-cream text-ink">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
           {/* Introduction and photo */}
           <div>
-            <p className="label-caps text-bordeaux/55">Contact</p>
+            <p className="label-caps text-ink/55">Contact</p>
             <h1 className="mt-4 font-serif text-[clamp(2.4rem,6vw,4rem)] leading-[1.05]">
               Parlons de
               <span className="mt-1 block font-script text-[1.25em] leading-[1]">votre événement</span>
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-bordeaux/75">
+            <p className="mt-6 max-w-md leading-relaxed text-ink/75">
               Mariage, anniversaire, soirée d&apos;entreprise… Dites-nous votre date et vos envies : nous vous
               répondons rapidement avec une proposition sur mesure.
             </p>
-            <div className="mt-10 aspect-[3/2] overflow-hidden rounded-[2rem]">
+            <div className="mt-10 aspect-[3/2] overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/salle-reception.webp"
@@ -100,7 +101,7 @@ export default function ContactPage() {
             <ContactCard href={phoneHref(CONTACT_PHONE)} icon={PhoneIcon} label="Téléphone" value={CONTACT_PHONE} />
             <ContactCard href={`mailto:${CONTACT_EMAIL}`} icon={MailIcon} label="Email" value={CONTACT_EMAIL} />
 
-            <p className="mt-6 label-caps text-bordeaux/55">Suivez-nous</p>
+            <p className="mt-6 label-caps text-ink/55">Suivez-nous</p>
             {SOCIAL_LINKS.map((s) => (
               <ContactCard
                 key={s.name}
@@ -112,14 +113,14 @@ export default function ContactPage() {
               />
             ))}
 
-            <div className="mt-6 rounded-2xl bg-bordeaux px-6 py-5 text-cream">
+            <div className="mt-6 bg-ink px-6 py-5 text-cream">
               <p className="font-serif text-xl">Bon à savoir</p>
               <p className="mt-1 text-sm leading-relaxed text-cream/80">
                 Un acompte est requis pour bloquer votre date — les disponibilités sont limitées.
               </p>
-              <a href="/formules" className="mt-3 inline-block label-caps underline-offset-4 hover:underline">
+              <Link href="/formules" className="mt-3 inline-block label-caps underline-offset-4 hover:underline">
                 Voir nos formules →
-              </a>
+              </Link>
             </div>
           </div>
         </div>

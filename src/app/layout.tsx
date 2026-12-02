@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Hurricane, Montserrat } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Editorial pairing: Bodoni Moda for titles, Jost for text and labels.
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-// Brush signature used for headlines, matching the "Créons ensemble vos moments inoubliables" banner.
-const hurricane = Hurricane({
-  variable: "--font-hurricane",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cormorant.variable} ${montserrat.variable} ${hurricane.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${jost.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

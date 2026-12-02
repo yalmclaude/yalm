@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   title: "Mentions légales — YALM Events",
 };
 
-const fill = (value: string | null) => value ?? <span className="rounded bg-amber-100 px-1 text-amber-900">à compléter</span>;
+const fill = (value: string | null) => value ?? <span className=" bg-amber-100 px-1 text-amber-900">à compléter</span>;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="font-serif text-2xl text-bordeaux">{title}</h2>
-      <div className="mt-3 space-y-2 text-sm leading-relaxed text-bordeaux/80">{children}</div>
+      <h2 className="font-serif text-2xl text-ink">{title}</h2>
+      <div className="mt-3 space-y-2 text-sm leading-relaxed text-ink/80">{children}</div>
     </section>
   );
 }

@@ -18,7 +18,7 @@ export default async function BookingSuccessPage({
     <>
       <SiteHeader />
       <main className="flex-1 mx-auto max-w-2xl px-6 py-20 text-center bg-background">
-        <h1 className="font-serif text-3xl text-bordeaux">Merci pour votre réservation !</h1>
+        <h1 className="font-serif text-3xl text-ink">Merci pour votre réservation !</h1>
         {booking ? (
           <p className="mt-4 text-gray-600">
             Votre acompte pour <strong>{itemName}</strong>{" "}le{" "}
@@ -29,7 +29,7 @@ export default async function BookingSuccessPage({
           <p className="mt-4 text-gray-600">Votre paiement a bien été traité.</p>
         )}
         {booking && booking.cautionCents > 0 && (
-          <p className="mt-4 rounded-lg border border-bordeaux/15 bg-cream-light p-4 text-sm text-bordeaux/80">
+          <p className="mt-4 border border-ink/15 bg-cream-light p-4 text-sm text-ink/80">
             {booking.cautionLater ? (
               <>
                 Pensez à régler votre caution de <strong>{formatPrice(booking.cautionCents)}</strong>{" "}au plus tard le jour
@@ -45,7 +45,7 @@ export default async function BookingSuccessPage({
         )}
         <Link
           href="/prestations"
-          className="mt-9 inline-block rounded-md bg-bordeaux px-7 py-3 label-caps text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux-light"
+          className="mt-9 inline-block bg-ink px-7 py-3 label-caps text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux"
         >
           Retour au catalogue
         </Link>

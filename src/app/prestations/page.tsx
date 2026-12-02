@@ -33,11 +33,11 @@ export default async function PrestationsPage() {
             if (available.length === 0) return null;
             return (
               <div key={category.id} className="mt-16 sm:mt-20">
-                <div className="mb-10 flex items-end justify-between gap-6 border-b border-bordeaux/15 pb-4">
-                  <h3 className="font-serif text-3xl uppercase tracking-[-0.01em] text-bordeaux sm:text-5xl">
+                <div className="mb-10 flex items-end justify-between gap-6 border-b border-ink/15 pb-4">
+                  <h3 className="font-serif text-3xl uppercase tracking-[-0.01em] text-ink sm:text-5xl">
                     {category.name}
                   </h3>
-                  <span className="label-caps text-bordeaux/50">({String(available.length).padStart(2, "0")})</span>
+                  <span className="label-caps text-ink/50">({String(available.length).padStart(2, "0")})</span>
                 </div>
                 <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                   {available.map((product) => (
@@ -50,7 +50,7 @@ export default async function PrestationsPage() {
 
           {unavailable.length > 0 && (
             <div className="mt-20">
-              <h3 className="mb-10 border-b border-bordeaux/10 pb-4 font-serif text-3xl uppercase text-bordeaux/40 sm:text-4xl">
+              <h3 className="mb-10 border-b border-ink/10 pb-4 font-serif text-3xl uppercase text-ink/40 sm:text-4xl">
                 Bientôt de retour
               </h3>
               <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
