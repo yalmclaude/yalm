@@ -7,15 +7,7 @@ type Step = {
   description: string;
 };
 
-// One photo per step, in order (cycled if the admin adds more steps).
-const STEP_PHOTOS = [
-  { src: "/galerie/photobooth-360-plateau.webp", alt: "Plateau du photobooth 360°" },
-  { src: "/galerie/miroir-photobooth-duo.webp", alt: "Invités devant le miroir photobooth" },
-  { src: "/galerie/miroir-et-livre-dor-audio.webp", alt: "Miroir photobooth et livre d'or audio" },
-  { src: "/galerie/miroir-photobooth-invites.webp", alt: "Invités devant le miroir photobooth" },
-];
-
-// The process: one centred column per step (arch photo, fine numeral, title, text), then
+// The process: one centred column per step (fine numeral, title, text), then
 // a rounded bordeaux band inviting to book or get in touch.
 export function HowItWorksSection({ steps }: { steps: Step[] }) {
   if (steps.length === 0) return null;
@@ -29,16 +21,11 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
           Réserver votre prestation se fait en quelques étapes simples, entièrement en ligne.
         </p>
 
-        <ol className={`mt-16 grid gap-14 sm:grid-cols-2 sm:gap-10 ${cols}`}>
+        <ol className={`mt-14 grid gap-6 sm:grid-cols-2 ${cols}`}>
           {steps.map((step, index) => {
-            const photo = STEP_PHOTOS[index % STEP_PHOTOS.length];
             return (
-              <li key={step.id} className="text-center">
-                <div className="arch mx-auto aspect-[3/4] w-full max-w-[17rem] bg-beige-dark">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
-                </div>
-                <p className="mt-7 font-serif text-5xl leading-none text-taupe">
+              <li key={step.id} className="rounded-[2rem] border border-ink/10 bg-cream-light px-6 py-10 text-center">
+                <p className="font-serif text-6xl leading-none text-taupe">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-4 font-serif text-3xl leading-snug">{step.title}</h2>
