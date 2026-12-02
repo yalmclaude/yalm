@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 
 // Antique gold and bordeaux, kept few for a refined look and visible on the cream background.
 const SPARKLE_COLORS = ["#b8924a", "#d4b06a", "#6b1a24"];
-const SPARKLES_PER_CLICK = 12;
+const SPARKLES_PER_CLICK = 7;
 const GLOW_RADIUS = 60;
 
 type Sparkle = {

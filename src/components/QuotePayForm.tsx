@@ -38,7 +38,7 @@ export function QuotePayForm({
       <button
         type="submit"
         disabled={!acceptTerms}
-        className="label-caps w-full bg-ink px-4 py-3.5 text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+        className="label-caps w-full rounded-md bg-bordeaux px-4 py-3.5 text-cream transition-all hover:-translate-y-0.5 hover:bg-bordeaux-light disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
       >
         Accepter le devis et payer {formatPrice(amount)}
       </button>

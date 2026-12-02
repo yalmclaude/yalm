@@ -1,21 +1,17 @@
 @import "tailwindcss";
 
-/* "Maison" luxury in the brand colours: warm ivory-beige paper, deep bordeaux ink, a soft
-   taupe for small details. Titles in Italiana (fine, high-contrast display), text in
-   Poppins light. Photos in arches, pill buttons, generous spacing. */
+/* Palette from the brand banner: deep bordeaux + warm cream, no gold. */
 :root {
-  --background: #f6ede0;
+  --background: #f7ead5;
   --foreground: #4e0d15;
-  --cream: #f6ede0;
-  --cream-light: #fcf7f0;
-  --ink: #4e0d15;
+  --cream: #f7ead5;
+  --cream-light: #fcf5ea;
   --bordeaux: #4e0d15;
   --bordeaux-light: #6b1a24;
   --bordeaux-dark: #35080e;
-  --taupe: #9a7a66;
   --anthracite: #2b2b2b;
-  --beige-dark: #e8d6bd;
-  --beige: #f6ede0;
+  --beige-dark: #e9d5b7;
+  --beige: #f7ead5;
   --beige-deep: #7a5a52;
 }
 
@@ -24,8 +20,6 @@
   --color-foreground: var(--foreground);
   --color-cream: var(--cream);
   --color-cream-light: var(--cream-light);
-  --color-ink: var(--ink);
-  --color-taupe: var(--taupe);
   --color-bordeaux: var(--bordeaux);
   --color-bordeaux-light: var(--bordeaux-light);
   --color-bordeaux-dark: var(--bordeaux-dark);
@@ -33,9 +27,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-italiana);
-  --font-sans: var(--font-poppins);
-  --font-script: var(--font-italiana);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-montserrat);
+  --font-script: var(--font-hurricane);
 }
 
 html {
@@ -45,117 +39,196 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), "Poppins", Arial, Helvetica, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
 }
 
 h1,
 h2,
 h3,
-h4,
-.font-serif,
+.font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
 .font-script {
-  font-family: var(--font-italiana), "Italiana", Didot, Georgia, serif;
+  font-family: var(--font-hurricane), "Hurricane", cursive;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: none;
 }
 
-/* Small uppercase, spaced labels. */
+/* Small uppercase, widely spaced labels (VIDÉO, PHOTOGRAPHIE…). */
 .label-caps {
-  font-family: var(--font-poppins), "Poppins", sans-serif;
-  font-size: 0.66rem;
-  font-weight: 400;
-  letter-spacing: 0.24em;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-/* Photo frame shaped like an arch (round top). */
-.arch {
-  border-radius: 999px 999px 0 0;
+.card-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ───────────────────────── Motion system ─────────────────────────
+   The `motion` class is set on <html> by an inline script before first paint, only when
+   the visitor doesn't prefer reduced motion. Initial (hidden) states below apply only
+   then, so without JS or with reduced motion everything is simply visible. */
+
+/* Lenis smooth scroll (replaces native smooth scrolling while active). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
   overflow: hidden;
 }
 
+/* Words split for line-by-line reveals. The mask only exists while a word is waiting
+   for or playing its reveal (motion on, not yet .sw-done): once shown, or without
+   motion, nothing can clip the script's swashes. */
+.sw {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0.14em 0.1em 0.2em;
+  margin: -0.14em -0.1em -0.2em;
+}
+.motion [data-split]:not(.sw-done) .sw {
+  overflow: hidden;
+}
+/* Script titles have wide swashes (capitals, cedillas, "?"): give their masks more room. */
+.font-script .sw,
+.font-script.sw {
+  padding: 0.3em 0.3em 0.4em;
+  margin: -0.3em -0.3em -0.4em;
+}
+.sw-inner {
+  display: inline-block;
+  will-change: transform;
+}
+.motion [data-split] .sw-inner {
+  transform: translate3d(0, 115%, 0);
+}
+/* Script words: the inner box is widened to hold the swashes (Safari clips a moving
+   layer's ink to its box), and once revealed it is no longer a moving layer at all. */
+.font-script .sw-inner,
+.font-script.sw-inner {
+  padding: 0.2em 0.4em 0.3em;
+  margin: -0.2em -0.4em -0.3em;
+}
+.motion [data-split].sw-done .sw-inner {
+  transform: none !important;
+  will-change: auto;
+}
+.motion [data-fade-up] {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+}
+.motion [data-hero-img] {
+  clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+}
+
+/* Intro curtain: rendered on every page, shown only for the first visit of the homepage. */
+#yalm-loader {
+  display: none;
+}
+.motion.intro #yalm-loader {
+  display: flex;
+}
+.motion.intro body {
+  overflow: hidden;
+}
+
+/* Outlined display type. */
 .text-stroke {
   color: transparent;
   -webkit-text-stroke: 1px currentColor;
 }
 .text-stroke-bordeaux {
   color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
+  -webkit-text-stroke: 1.2px var(--bordeaux);
 }
 .text-stroke-cream {
   color: transparent;
-  -webkit-text-stroke: 1px var(--cream);
+  -webkit-text-stroke: 1.2px var(--cream);
 }
 
-/* Pill buttons, small spaced capitals. */
+/* Buttons with a fill that sweeps up from the bottom on hover. */
 .btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 1px solid transparent;
+  overflow: hidden;
   border-radius: 999px;
-  padding: 0.95rem 1.9rem;
-  font-family: var(--font-poppins), sans-serif;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  padding: 1rem 1.75rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+  transition: color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
 }
 .btn-primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream-light);
+  background: var(--bordeaux);
+  color: var(--cream);
 }
-.btn-primary:hover,
-.btn-primary:focus-visible {
+.btn-primary::before {
   background: var(--bordeaux-light);
-  border-color: var(--bordeaux-light);
 }
 .btn-ghost {
-  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
-  color: var(--ink);
+  border: 1px solid currentColor;
+  color: var(--bordeaux);
+}
+.btn-ghost::before {
+  background: var(--bordeaux);
 }
 .btn-ghost:hover,
 .btn-ghost:focus-visible {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream-light);
+  color: var(--cream);
 }
 .btn-cream {
+  background: var(--cream);
+  color: var(--bordeaux);
+}
+.btn-cream::before {
   background: var(--cream-light);
-  border-color: var(--cream-light);
-  color: var(--ink);
-}
-.btn-cream:hover,
-.btn-cream:focus-visible {
-  background: transparent;
-  color: var(--cream-light);
-}
-.btn-outline-cream {
-  border-color: color-mix(in srgb, var(--cream) 60%, transparent);
-  color: var(--cream-light);
-}
-.btn-outline-cream:hover,
-.btn-outline-cream:focus-visible {
-  background: var(--cream-light);
-  border-color: var(--cream-light);
-  color: var(--ink);
 }
 .btn .btn-arrow {
-  transition: transform 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn:hover .btn-arrow {
-  transform: translateX(4px);
+  transform: translateX(4px) rotate(-45deg);
 }
 
-/* Navigation links: a thin underline on hover and on the current page. */
+/* Navigation links: an underline that draws in from the left. */
 .nav-link {
   position: relative;
 }
@@ -168,64 +241,184 @@ h4,
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
-  transition: transform 0.3s ease;
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.nav-link:hover::after,
-.nav-link[aria-current="page"]::after {
+.nav-link:hover::after {
   transform: scaleX(1);
+  transform-origin: left;
 }
 
-/* Dark grounds: flat bordeaux. Class names kept for components and admin screens. */
+/* Infinite marquee track (driven by GSAP; CSS fallback keeps it moving if JS is off). */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.motion .marquee-track {
+  animation: none;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Slowly spinning circular badge (CSS fallback; GSAP takes over when motion is on). */
+.spin-slow {
+  animation: spin 18s linear infinite;
+}
+.motion .spin-slow {
+  animation: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow {
+    animation: none;
+  }
+  .card-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.motion.intro [data-loader-word] {
+  transform: translateY(110%);
+}
+.motion [data-line] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Header: transparent over the hero, a frosted bar once the page scrolls. */
+[data-header] {
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+[data-header].is-scrolled {
+  background-color: color-mix(in srgb, var(--cream) 85%, transparent);
+  box-shadow: 0 10px 30px -20px rgba(78, 13, 21, 0.35);
+}
+
+/* "Comment ça marche" step number: outlined, filled in cream when its card is hovered.
+   (Plain CSS because the outline utility is unlayered and would win over hover variants.) */
+.step-num {
+  transition: color 0.5s ease, -webkit-text-stroke-color 0.5s ease;
+}
+.step-card:hover .step-num {
+  color: var(--cream);
+  -webkit-text-stroke-color: var(--cream);
+}
+
+/* ───────── Homepage slides ─────────
+   With motion on, each [data-slide] sticks (the motion system sets its `top`) and the
+   next one slides over it with rounded top corners, while the covered one recedes
+   (scale, set inline) and dims (--dim). Measuring passes unstick everything. */
+.motion [data-slides] > [data-slide] {
+  position: relative;
+  z-index: 0;
+  overflow: clip;
+  transform-origin: 50% calc(100% - 50svh);
+  border-top-left-radius: var(--r-tl, 0px);
+  border-top-right-radius: var(--r-tr, 0px);
+  border-bottom-left-radius: var(--r-bl, 0px);
+}
+.motion [data-slides] > [data-slide]:not(:last-child) {
+  position: sticky;
+}
+.motion [data-slides] > [data-slide]:not(:first-child):not([data-slide-plain]) {
+  box-shadow: 0 -30px 70px -20px rgba(20, 3, 6, 0.45);
+}
+.motion [data-slides] > [data-slide]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: #1c0407;
+  opacity: var(--dim, 0);
+}
+.slides-measuring [data-slides] > [data-slide] {
+  position: relative !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+}
+.slides-measuring [data-slides] > [data-slide] > * {
+  translate: none !important;
+}
+
+/* Side navigation between slides (desktop, motion only). */
+.slide-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .motion.has-slides .slide-nav {
+    display: flex;
+  }
+}
+
+/* ───────── Nuanced bordeaux grounds ─────────
+   Instead of a flat bordeaux: soft wine-coloured glows and deep, almost black-red corners,
+   all within the brand hue. `-rich` for large surfaces (formules, footer, loader),
+   `-rich-alt` mirrors it so neighbouring panels don't look identical, `-band` for
+   strips (marquee, top bar), `-orb` for round elements (badge). */
 .bg-bordeaux-rich,
-.bg-bordeaux-rich-alt,
+.bg-bordeaux-rich-alt {
+  background-color: #4e0d15;
+  background-image:
+    radial-gradient(70% 60% at 8% 0%, rgba(150, 42, 56, 0.55) 0%, rgba(150, 42, 56, 0) 70%),
+    radial-gradient(55% 50% at 100% 35%, rgba(118, 28, 40, 0.5) 0%, rgba(118, 28, 40, 0) 70%),
+    radial-gradient(80% 70% at 70% 110%, rgba(22, 2, 6, 0.7) 0%, rgba(22, 2, 6, 0) 70%),
+    radial-gradient(45% 40% at 30% 75%, rgba(96, 20, 31, 0.45) 0%, rgba(96, 20, 31, 0) 70%),
+    linear-gradient(160deg, #5c111b 0%, #4e0d15 42%, #3d0a11 100%);
+}
+.bg-bordeaux-rich-alt {
+  background-image:
+    radial-gradient(70% 60% at 92% 0%, rgba(150, 42, 56, 0.5) 0%, rgba(150, 42, 56, 0) 70%),
+    radial-gradient(55% 55% at 0% 45%, rgba(118, 28, 40, 0.45) 0%, rgba(118, 28, 40, 0) 70%),
+    radial-gradient(90% 70% at 25% 115%, rgba(22, 2, 6, 0.75) 0%, rgba(22, 2, 6, 0) 70%),
+    radial-gradient(40% 40% at 72% 70%, rgba(96, 20, 31, 0.4) 0%, rgba(96, 20, 31, 0) 70%),
+    linear-gradient(200deg, #5c111b 0%, #4e0d15 45%, #380910 100%);
+}
 .bg-bordeaux-band {
-  background-color: var(--ink);
+  background-color: #4e0d15;
+  background-image: linear-gradient(
+    90deg,
+    #3a0910 0%,
+    #5e121c 22%,
+    #4e0d15 45%,
+    #6e1a26 70%,
+    #470c13 88%,
+    #3a0910 100%
+  );
 }
 .bg-bordeaux-orb {
-  background-color: var(--bordeaux);
+  background-color: #4e0d15;
+  background-image: radial-gradient(circle at 30% 25%, #7a2030 0%, #4e0d15 55%, #2e060b 100%);
 }
 
-/* ───────── Animations ─────────
-   Subtle, CSS only. `.anim-in` fades and rises on page load (delay via --d);
-   `.anim-photo` unveils a photo; `.reveal` fades in as the element scrolls into view
-   (browsers without scroll-driven animations simply show it). All off when the visitor
-   prefers reduced motion. */
-@keyframes yalm-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Touch screens: native scroll snapping onto each homepage slide's start (markers placed
+   by the motion system), so a swipe's momentum stops right on the edge and never leaves
+   a title cut off. Proximity only: long slides (the catalogue) still scroll freely.
+   Turned off while a scroll is driven by code (anchor glides). */
+.slide-snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
-@keyframes yalm-photo-in {
-  from {
-    opacity: 0;
-    clip-path: inset(18% 0 0 0);
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .anim-in {
-    animation: yalm-fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--d, 0s);
-  }
-  .anim-photo {
-    animation: yalm-photo-in 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--d, 0s);
-  }
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: yalm-fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+@media (pointer: coarse) {
+  html.has-slides:not(.slides-auto) {
+    scroll-snap-type: y proximity;
   }
 }

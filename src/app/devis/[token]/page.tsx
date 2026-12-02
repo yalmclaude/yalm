@@ -32,8 +32,8 @@ export default async function QuotePage({
 
   const total = (label: string, value: string, strong = false) => (
     <p className="flex justify-between gap-4 py-1.5">
-      <span className="text-ink/65">{label}</span>
-      <span className={strong ? "font-semibold text-ink" : ""}>{value}</span>
+      <span className="text-bordeaux/65">{label}</span>
+      <span className={strong ? "font-semibold text-bordeaux" : ""}>{value}</span>
     </p>
   );
 
@@ -43,15 +43,15 @@ export default async function QuotePage({
       <main className="flex-1 bg-background">
         <div className="mx-auto max-w-2xl px-6 py-14">
           <SectionTitle eyebrow={`Devis ${quote.number}`} title="Votre devis" />
-          <div className="mt-10 border border-ink/15 bg-cream-light p-7 text-sm text-ink/85 shadow-[0_12px_30px_rgba(74,16,21,0.1)]">
-            <div className="flex flex-wrap justify-between gap-4 text-xs text-ink/60">
+          <div className="mt-10 rounded-lg border border-bordeaux/15 bg-cream-light p-7 text-sm text-bordeaux/85 shadow-[0_12px_30px_rgba(74,16,21,0.1)]">
+            <div className="flex flex-wrap justify-between gap-4 text-xs text-bordeaux/60">
               <div>
-                <p className="font-semibold text-ink">{LEGAL.companyName}</p>
+                <p className="font-semibold text-bordeaux">{LEGAL.companyName}</p>
                 <p>{LEGAL.address}</p>
                 <p>SIRET {LEGAL.siret} · TVA {LEGAL.vatNumber}</p>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-ink">{quote.customerName}</p>
+                <p className="font-semibold text-bordeaux">{quote.customerName}</p>
                 <p>Émis le {quote.createdAt.toLocaleDateString("fr-FR")}</p>
                 <p>Valable jusqu&apos;au {quote.validUntil.toLocaleDateString("fr-FR")}</p>
               </div>
@@ -61,12 +61,12 @@ export default async function QuotePage({
               Événement du <strong>{quote.eventDate.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</strong>
             </p>
 
-            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+            <ul className="mt-4 divide-y divide-bordeaux/10 border-y border-bordeaux/10">
               {lines.map((l, i) => (
                 <li key={i} className="flex justify-between gap-4 py-3">
                   <span>
-                    <span className="font-medium text-ink">{l.label}</span>
-                    {l.description && <span className="mt-0.5 block whitespace-pre-line text-xs text-ink/60">{l.description}</span>}
+                    <span className="font-medium text-bordeaux">{l.label}</span>
+                    {l.description && <span className="mt-0.5 block whitespace-pre-line text-xs text-bordeaux/60">{l.description}</span>}
                   </span>
                   <span className="shrink-0">{formatPrice(l.priceCents)}</span>
                 </li>
@@ -81,28 +81,28 @@ export default async function QuotePage({
               {quote.cautionCents > 0 && total("Caution remboursable", formatPrice(quote.cautionCents))}
             </div>
 
-            {quote.note && <p className="mt-5 whitespace-pre-line bg-beige-dark/40 p-4">{quote.note}</p>}
+            {quote.note && <p className="mt-5 whitespace-pre-line rounded-lg bg-beige-dark/40 p-4">{quote.note}</p>}
 
             {quote.status === "ACCEPTED" || paye === "1" ? (
-              <p className="mt-6 bg-beige-dark/40 p-4 text-center">
+              <p className="mt-6 rounded-lg bg-beige-dark/40 p-4 text-center">
                 Merci ! Votre devis est accepté{quote.status !== "ACCEPTED" ? " (paiement en cours de validation)" : ""}. Vous recevez
                 la confirmation de votre réservation par email.
               </p>
             ) : quote.status === "CANCELLED" ? (
-              <p className="mt-6 bg-beige-dark/40 p-4 text-center">Ce devis a été annulé. Contactez-nous pour une nouvelle proposition.</p>
+              <p className="mt-6 rounded-lg bg-beige-dark/40 p-4 text-center">Ce devis a été annulé. Contactez-nous pour une nouvelle proposition.</p>
             ) : expired ? (
-              <p className="mt-6 bg-beige-dark/40 p-4 text-center">
+              <p className="mt-6 rounded-lg bg-beige-dark/40 p-4 text-center">
                 Ce devis a expiré. Appelez-nous au {CONTACT_PHONE} pour le renouveler.
               </p>
             ) : (
               <>
                 <QuotePayForm token={token} depositCents={t.depositCents} totalCents={t.totalCents} cautionCents={quote.cautionCents} />
-                <p className="mt-3 text-center text-xs text-ink/55">
+                <p className="mt-3 text-center text-xs text-bordeaux/55">
                   En payant, vous acceptez ce devis. Paiement sécurisé avec Stripe : carte, PayPal, Klarna…
                 </p>
               </>
             )}
-            <p className="mt-5 text-center text-xs text-ink/55">Une question ? Appelez-nous au {CONTACT_PHONE}.</p>
+            <p className="mt-5 text-center text-xs text-bordeaux/55">Une question ? Appelez-nous au {CONTACT_PHONE}.</p>
           </div>
         </div>
       </main>
