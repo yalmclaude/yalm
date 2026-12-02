@@ -193,25 +193,88 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
-// Footer: a plain bordeaux band with the logo, contact details, socials and legal links.
+const FOOTER_PAGES = [
+  { href: "/", label: "Accueil" },
+  { href: "/prestations", label: "Prestations" },
+  { href: "/formules", label: "Formules" },
+  { href: "/formules/personnalisee", label: "Formule personnalisée" },
+  { href: "/comment-ca-marche", label: "Comment ça marche ?" },
+  { href: "/contact", label: "Contact" },
+  { href: "/coffret", label: "Mon coffret souvenir" },
+];
+
+const FOOTER_SERVICES = [
+  "Photobooth",
+  "Photobooth 360°",
+  "Box photo",
+  "Livre d'or audio",
+  "Photo & vidéo",
+  "Décoration",
+  "Signalétique personnalisée",
+];
+
+// Footer: bordeaux band with four columns (brand and booking button, pages, services,
+// contact and socials), then the legal line.
 export function SiteFooter() {
   return (
     <footer className="bg-bordeaux text-cream">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-3 sm:items-center sm:px-8">
-        <a href="/" className="w-fit">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-cream.png" alt="YALM Events" width={1200} height={668} className="h-auto w-32" />
-        </a>
-        <div className="flex flex-col gap-1.5 text-sm sm:items-center">
-          <a href={phoneHref(CONTACT_PHONE)} className="hover:underline">
-            {CONTACT_PHONE}
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-12">
+        <div>
+          <a href="/" className="inline-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-cream.png" alt="YALM Events" width={1200} height={668} className="h-auto w-32" />
           </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
-            {CONTACT_EMAIL}
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/75">
+            Photobooth, vidéo, décoration et signalétique sur mesure pour vos mariages, anniversaires et événements.
+          </p>
+          <a href="/formules" className="btn btn-cream mt-6 !px-5 !py-3">
+            Réserver ma date
           </a>
         </div>
-        <SocialLinks className="sm:justify-end" />
+
+        <div>
+          <p className="label-caps text-cream/55">Navigation</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {FOOTER_PAGES.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-cream/80 transition-colors hover:text-cream">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="label-caps text-cream/55">Nos prestations</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {FOOTER_SERVICES.map((name) => (
+              <li key={name}>
+                <a href="/prestations" className="text-cream/80 transition-colors hover:text-cream">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="label-caps text-cream/55">Contact</p>
+          <div className="mt-4 flex flex-col gap-2 text-sm">
+            <a href={phoneHref(CONTACT_PHONE)} className="text-cream/80 hover:text-cream">
+              {CONTACT_PHONE}
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-cream/80 hover:text-cream">
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+          <SocialLinks className="mt-5" />
+          <p className="mt-5 text-xs leading-relaxed text-cream/60">
+            Acompte requis pour bloquer votre date, disponibilités limitées.
+          </p>
+        </div>
       </div>
+
       <div className="border-t border-cream/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-xs text-cream/60 sm:flex-row sm:justify-between sm:px-8">
           <p>
