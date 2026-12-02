@@ -194,42 +194,27 @@ export function SocialLinks({ className = "" }: { className?: string }) {
 }
 
 const FOOTER_PAGES = [
-  { href: "/", label: "Accueil" },
   { href: "/prestations", label: "Prestations" },
   { href: "/formules", label: "Formules" },
-  { href: "/formules/personnalisee", label: "Formule personnalisée" },
   { href: "/comment-ca-marche", label: "Comment ça marche ?" },
   { href: "/contact", label: "Contact" },
-  { href: "/coffret", label: "Mon coffret souvenir" },
 ];
 
-const FOOTER_SERVICES = [
-  "Photobooth",
-  "Photobooth 360°",
-  "Box photo",
-  "Livre d'or audio",
-  "Photo & vidéo",
-  "Décoration",
-  "Signalétique personnalisée",
-];
 
-// Footer: bordeaux band with four columns (brand and booking button, pages, services,
-// contact and socials), then the legal line.
+// Footer: bordeaux band with three columns (logo and line, pages, contact and socials),
+// then the legal line.
 export function SiteFooter() {
   return (
     <footer className="bg-bordeaux text-cream">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-12">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-3 sm:px-8 lg:gap-12">
         <div>
           <a href="/" className="inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-cream.png" alt="YALM Events" width={1200} height={668} className="h-auto w-32" />
           </a>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/75">
-            Photobooth, vidéo, décoration et signalétique sur mesure pour vos mariages, anniversaires et événements.
+            Créons ensemble vos moments inoubliables.
           </p>
-          <a href="/formules" className="btn btn-cream mt-6 !px-5 !py-3">
-            Réserver ma date
-          </a>
         </div>
 
         <div>
@@ -239,19 +224,6 @@ export function SiteFooter() {
               <li key={l.href}>
                 <a href={l.href} className="text-cream/80 transition-colors hover:text-cream">
                   {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="label-caps text-cream/55">Nos prestations</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {FOOTER_SERVICES.map((name) => (
-              <li key={name}>
-                <a href="/prestations" className="text-cream/80 transition-colors hover:text-cream">
-                  {name}
                 </a>
               </li>
             ))}
@@ -269,9 +241,6 @@ export function SiteFooter() {
             </a>
           </div>
           <SocialLinks className="mt-5" />
-          <p className="mt-5 text-xs leading-relaxed text-cream/60">
-            Acompte requis pour bloquer votre date, disponibilités limitées.
-          </p>
         </div>
       </div>
 
