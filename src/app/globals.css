@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Simple luxury in the brand colours: warm beige paper and deep bordeaux (`ink` is the
-   bordeaux text colour). Poppins everywhere. */
+/* "Maison" luxury in the brand colours: warm ivory-beige paper, deep bordeaux ink, a soft
+   taupe for small details. Titles in Italiana (fine, high-contrast display), text in
+   Poppins light. Photos in arches, pill buttons, generous spacing. */
 :root {
-  --background: #f7ead5;
+  --background: #f6ede0;
   --foreground: #4e0d15;
-  --cream: #f7ead5;
-  --cream-light: #fcf5ea;
+  --cream: #f6ede0;
+  --cream-light: #fcf7f0;
   --ink: #4e0d15;
   --bordeaux: #4e0d15;
   --bordeaux-light: #6b1a24;
   --bordeaux-dark: #35080e;
+  --taupe: #9a7a66;
   --anthracite: #2b2b2b;
-  --beige-dark: #e9d5b7;
-  --beige: #f7ead5;
+  --beige-dark: #e8d6bd;
+  --beige: #f6ede0;
   --beige-deep: #7a5a52;
 }
 
@@ -23,6 +25,7 @@
   --color-cream: var(--cream);
   --color-cream-light: var(--cream-light);
   --color-ink: var(--ink);
+  --color-taupe: var(--taupe);
   --color-bordeaux: var(--bordeaux);
   --color-bordeaux-light: var(--bordeaux-light);
   --color-bordeaux-dark: var(--bordeaux-dark);
@@ -30,9 +33,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-poppins);
+  --font-serif: var(--font-italiana);
   --font-sans: var(--font-poppins);
-  --font-script: var(--font-poppins);
+  --font-script: var(--font-italiana);
 }
 
 html {
@@ -50,27 +53,27 @@ h1,
 h2,
 h3,
 h4,
-.font-serif {
-  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-/* Former brush-script accents use the title font. */
+.font-serif,
 .font-script {
-  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--font-italiana), "Italiana", Didot, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   text-transform: none;
 }
 
-/* Small uppercase, widely spaced labels. */
+/* Small uppercase, spaced labels. */
 .label-caps {
   font-family: var(--font-poppins), "Poppins", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+}
+
+/* Photo frame shaped like an arch (round top). */
+.arch {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
 }
 
 .text-stroke {
@@ -86,19 +89,19 @@ h4,
   -webkit-text-stroke: 1px var(--cream);
 }
 
-/* Square buttons, uppercase Poppins; colours invert on hover. */
+/* Pill buttons, small spaced capitals. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   border: 1px solid transparent;
-  border-radius: 0;
-  padding: 1.05rem 2rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.9rem;
   font-family: var(--font-poppins), sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   transition:
     background-color 0.3s ease,
@@ -108,7 +111,7 @@ h4,
 .btn-primary {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--cream);
+  color: var(--cream-light);
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
@@ -116,33 +119,33 @@ h4,
   border-color: var(--bordeaux-light);
 }
 .btn-ghost {
-  border-color: currentColor;
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
   color: var(--ink);
 }
 .btn-ghost:hover,
 .btn-ghost:focus-visible {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--cream);
+  color: var(--cream-light);
 }
 .btn-cream {
-  background: var(--cream);
-  border-color: var(--cream);
+  background: var(--cream-light);
+  border-color: var(--cream-light);
   color: var(--ink);
 }
 .btn-cream:hover,
 .btn-cream:focus-visible {
   background: transparent;
-  color: var(--cream);
+  color: var(--cream-light);
 }
 .btn-outline-cream {
   border-color: color-mix(in srgb, var(--cream) 60%, transparent);
-  color: var(--cream);
+  color: var(--cream-light);
 }
 .btn-outline-cream:hover,
 .btn-outline-cream:focus-visible {
-  background: var(--cream);
-  border-color: var(--cream);
+  background: var(--cream-light);
+  border-color: var(--cream-light);
   color: var(--ink);
 }
 .btn .btn-arrow {
@@ -152,7 +155,7 @@ h4,
   transform: translateX(4px);
 }
 
-/* Navigation links: a hairline underline on hover. */
+/* Navigation links: a thin underline on hover and on the current page. */
 .nav-link {
   position: relative;
 }
@@ -172,17 +175,7 @@ h4,
   transform: scaleX(1);
 }
 
-/* "Comment ça marche" step number: outlined, filled when its step is hovered. */
-.step-num {
-  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
-}
-.step-card:hover .step-num {
-  color: var(--bordeaux);
-  -webkit-text-stroke-color: var(--bordeaux);
-}
-
-/* Dark grounds: flat ink (no gradients in the editorial look). Class names kept for the
-   components and admin screens that still use them. */
+/* Dark grounds: flat bordeaux. Class names kept for components and admin screens. */
 .bg-bordeaux-rich,
 .bg-bordeaux-rich-alt,
 .bg-bordeaux-band {

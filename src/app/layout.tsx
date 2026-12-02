@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Italiana, Poppins } from "next/font/google";
 import "./globals.css";
 
-// Poppins, a modern sans-serif, for everything (titles medium, text light).
+// Italiana (fine, high-contrast display) for titles; Poppins light for text and labels.
+const italiana = Italiana({
+  variable: "--font-italiana",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -28,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${poppins.variable} h-full antialiased`}
+      className={`${italiana.variable} ${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

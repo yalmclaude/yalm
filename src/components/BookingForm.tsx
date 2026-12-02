@@ -116,7 +116,7 @@ export function BookingForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 border border-ink/15 bg-cream-light p-7 shadow-[0_12px_30px_rgba(74,16,21,0.1)]"
+      className="space-y-4 rounded-[2rem] border border-ink/10 bg-cream-light p-7 shadow-[0_12px_30px_rgba(74,16,21,0.1)]"
     >
       <h3 className="font-serif text-xl text-ink">{title}</h3>
 

@@ -5,11 +5,11 @@ import type { Product } from "@prisma/client";
 
 type ProductWithImages = Product & { images: { url: string }[] };
 
-// Every photo fills the same square-cornered 4:5 frame (cropped to fit), so all cards
-// line up; it zooms slightly on hover.
+// Every photo fills the same 4:5 arch frame (cropped to fit), so all cards line up; it
+// zooms slightly on hover.
 function FramedPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige-dark">
+    <div className="arch relative aspect-[4/5] w-full bg-beige-dark">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
@@ -45,12 +45,12 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
         {coverUrl ? (
           <FramedPhoto src={coverUrl} alt={product.name} className="grayscale" />
         ) : (
-          <div className="flex aspect-[4/5] w-full items-center justify-center bg-beige-dark font-serif text-3xl text-ink/30">
+          <div className="arch flex aspect-[4/5] w-full items-center justify-center bg-beige-dark font-serif text-3xl text-ink/30">
             Y
           </div>
         )}
         <div className="pt-5 text-center">
-          <h4 className="font-serif text-2xl text-ink/70">{product.name}</h4>
+          <h4 className="font-serif text-[1.9rem] text-ink/70">{product.name}</h4>
           <p className="mt-2 label-caps text-ink/50">Bientôt de retour</p>
         </div>
       </div>
@@ -64,12 +64,12 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
       {coverUrl ? (
         <FramedPhoto src={coverUrl} alt={product.name} />
       ) : (
-        <div className="flex aspect-[4/5] w-full items-center justify-center bg-ink font-serif text-4xl text-cream">Y</div>
+        <div className="arch flex aspect-[4/5] w-full items-center justify-center bg-ink font-serif text-4xl text-cream">Y</div>
       )}
-      <div className="pt-5 text-center">
-        <h4 className="font-serif text-2xl leading-tight">{product.name}</h4>
-        <p className="mt-2 text-sm">{price}</p>
-        <p className="mt-1 text-xs text-ink/55">{terms}</p>
+      <div className="pt-6 text-center">
+        <h4 className="font-serif text-[1.9rem] leading-tight">{product.name}</h4>
+        <p className="mt-2 label-caps text-taupe">{price}</p>
+        <p className="mt-1.5 text-xs text-ink/55">{terms}</p>
       </div>
     </Link>
   );

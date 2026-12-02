@@ -35,7 +35,7 @@ export default async function PackPage({ params }: { params: Promise<{ slug: str
                   urls={packPhotos(pack)}
                   alt={pack.name}
                   badgeId="badge-pack-page"
-                  className="mb-6"
+                  className="mb-6 rounded-[2rem]"
                 />
               </div>
             )}

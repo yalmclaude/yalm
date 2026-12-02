@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, SOCIAL_LINKS, phoneHref } from "@/lib/con
 
 // A short hairline with a small diamond in its middle.
 export function Ornament({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
-  const color = tone === "light" ? "text-cream/60" : "text-ink/45";
+  const color = tone === "light" ? "text-cream/60" : "text-taupe";
   return (
     <span aria-hidden className={`mx-auto flex w-32 items-center gap-3 ${color} ${className}`}>
       <span className="h-px flex-1 bg-current" />
@@ -31,11 +31,11 @@ export function SectionTitle({
   align?: "center" | "left";
 }) {
   const text = tone === "light" ? "text-cream" : "text-ink";
-  const muted = tone === "light" ? "text-cream/60" : "text-ink/55";
+  const muted = tone === "light" ? "text-cream/60" : "text-taupe";
   return (
     <div className="text-center">
       <p className={`label-caps ${muted}`}>{eyebrow}</p>
-      <h2 className={`mt-4 font-serif text-[clamp(2.2rem,5vw,3.4rem)] leading-tight ${text}`}>{title}</h2>
+      <h2 className={`mt-4 font-serif text-[clamp(2.8rem,6.5vw,4.8rem)] leading-[1.02] ${text}`}>{title}</h2>
       <Ornament tone={tone} className="mt-6" />
     </div>
   );
@@ -104,34 +104,47 @@ const FOOTER_LINKS = [
   { href: "/coffret", label: "Mon coffret" },
 ];
 
-// Footer: bordeaux ground, everything centred: logo, page links, contact, socials, legal.
+// Footer: bordeaux ground, three columns (logo and line, pages, contact and socials),
+// then the legal line.
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-cream">
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-5 py-16 text-center sm:px-8 sm:py-20">
-        <Link href="/">
-          <Logo tone="light" className="!w-36 sm:!w-40" />
-        </Link>
-        <Ornament tone="light" className="mt-8" />
-        <nav className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 label-caps text-cream/80">
-          {FOOTER_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-cream">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-8 flex flex-col gap-1 text-sm text-cream/80 sm:flex-row sm:gap-6">
-          <a href={phoneHref(CONTACT_PHONE)} className="hover:text-cream">
-            {CONTACT_PHONE}
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-cream">
-            {CONTACT_EMAIL}
-          </a>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:grid-cols-3 sm:px-8 sm:py-20">
+        <div>
+          <Link href="/">
+            <Logo tone="light" className="!w-32" />
+          </Link>
+          <p className="mt-5 max-w-[16rem] font-serif text-xl leading-snug text-cream/85">
+            Créons ensemble vos moments inoubliables.
+          </p>
         </div>
-        <SocialLinks className="mt-8 justify-center" />
+        <div>
+          <p className="label-caps text-cream/50">Le site</p>
+          <ul className="mt-5 space-y-2.5 text-sm">
+            {FOOTER_LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-cream/80 hover:text-cream">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="label-caps text-cream/50">Nous joindre</p>
+          <div className="mt-5 flex flex-col gap-2.5 text-sm">
+            <a href={phoneHref(CONTACT_PHONE)} className="text-cream/80 hover:text-cream">
+              {CONTACT_PHONE}
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-cream/80 hover:text-cream">
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+          <SocialLinks className="mt-6" />
+        </div>
       </div>
       <div className="border-t border-cream/15">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-1 px-5 py-5 text-xs text-cream/50 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-5 text-xs text-cream/50 sm:flex-row sm:justify-between sm:px-8">
           <p>
             © {new Date().getFullYear()} YALM Events ·{" "}
             <a href="/mentions-legales" className="hover:text-cream">

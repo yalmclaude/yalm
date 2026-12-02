@@ -53,12 +53,12 @@ function ContactCard({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex items-center gap-5 border border-ink/15 bg-cream-light px-5 py-4 transition-colors hover:border-ink"
+      className="group flex items-center gap-5 rounded-full border border-ink/10 bg-cream-light py-3 pl-3 pr-6 transition-colors hover:border-ink/40"
     >
       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-cream">{icon}</span>
       <span className="min-w-0 flex-1">
-        <span className="block label-caps text-ink/55">{label}</span>
-        <span className="mt-1 block truncate font-serif text-xl text-ink sm:text-2xl">{value}</span>
+        <span className="block label-caps text-taupe">{label}</span>
+        <span className="mt-0.5 block truncate text-[0.95rem] text-ink">{value}</span>
       </span>
       <span className="text-ink/40 transition-colors group-hover:text-ink" aria-hidden>
         →
@@ -72,56 +72,47 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <main className="flex-1 bg-cream text-ink">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
-          {/* Introduction and photo */}
-          <div>
-            <p className="label-caps text-ink/55">Contact</p>
-            <h1 className="mt-4 font-serif text-[clamp(2.2rem,4.5vw,3.4rem)] leading-[1.1]">
-              Parlons de
-              <span className="block">votre événement</span>
-            </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-ink/75">
-              Mariage, anniversaire, soirée d&apos;entreprise… Dites-nous votre date et vos envies : nous vous
-              répondons rapidement avec une proposition sur mesure.
-            </p>
-            <div className="mt-10 aspect-[3/2] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/salle-reception.webp"
-                alt="Salle de réception décorée, tables dressées et lustres"
-                width={1200}
-                height={800}
-                className="h-full w-full object-cover"
-              />
-            </div>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20">
+          {/* Arch photo */}
+          <div className="arch mx-auto aspect-[3/4] w-full max-w-sm bg-beige-dark lg:max-w-none">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/galerie/miroir-photobooth-deco.webp"
+              alt="Miroir photobooth décoré d'un voile bordeaux"
+              className="h-full w-full object-cover"
+            />
           </div>
 
-          {/* Contact channels */}
-          <div className="flex min-w-0 flex-col gap-4 lg:pt-10">
-            <ContactCard href={phoneHref(CONTACT_PHONE)} icon={PhoneIcon} label="Téléphone" value={CONTACT_PHONE} />
-            <ContactCard href={`mailto:${CONTACT_EMAIL}`} icon={MailIcon} label="Email" value={CONTACT_EMAIL} />
+          {/* Title and contact channels */}
+          <div className="min-w-0">
+            <p className="label-caps text-taupe">Contact</p>
+            <h1 className="mt-4 text-[clamp(2.8rem,6vw,4.6rem)] leading-[1.02]">Parlons de votre événement</h1>
+            <p className="mt-5 max-w-md leading-relaxed text-ink/75">
+              Une date, une idée, une question ? Appelez-nous ou écrivez-nous : nous vous répondons rapidement avec
+              une proposition sur mesure.
+            </p>
 
-            <p className="mt-6 label-caps text-ink/55">Suivez-nous</p>
-            {SOCIAL_LINKS.map((s) => (
-              <ContactCard
-                key={s.name}
-                href={s.url}
-                icon={SOCIAL_ICONS[s.name]}
-                label={s.name}
-                value="@yalm.events"
-                external
-              />
-            ))}
-
-            <div className="mt-6 bg-ink px-6 py-5 text-cream">
-              <p className="font-serif text-xl">Bon à savoir</p>
-              <p className="mt-1 text-sm leading-relaxed text-cream/80">
-                Un acompte est requis pour bloquer votre date — les disponibilités sont limitées.
-              </p>
-              <Link href="/formules" className="mt-3 inline-block label-caps underline-offset-4 hover:underline">
-                Voir nos formules →
-              </Link>
+            <div className="mt-9 flex flex-col gap-3">
+              <ContactCard href={phoneHref(CONTACT_PHONE)} icon={PhoneIcon} label="Téléphone" value={CONTACT_PHONE} />
+              <ContactCard href={`mailto:${CONTACT_EMAIL}`} icon={MailIcon} label="Email" value={CONTACT_EMAIL} />
+              {SOCIAL_LINKS.map((s) => (
+                <ContactCard
+                  key={s.name}
+                  href={s.url}
+                  icon={SOCIAL_ICONS[s.name]}
+                  label={s.name}
+                  value="@yalm.events"
+                  external
+                />
+              ))}
             </div>
+
+            <p className="mt-8 text-sm text-ink/65">
+              Un acompte est requis pour bloquer votre date, les disponibilités sont limitées.{" "}
+              <Link href="/formules" className="text-ink underline underline-offset-4">
+                Voir nos formules
+              </Link>
+            </p>
           </div>
         </div>
       </main>

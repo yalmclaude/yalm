@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, phoneHref } from "@/lib/contact";
 // Replaces the booking form on offers marked "sur devis": the client has to call to get a price.
 export function QuoteContact({ title = "Cette prestation est sur devis" }: { title?: string }) {
   return (
-    <div className="space-y-4 border border-ink/15 bg-cream-light p-7 text-center shadow-[0_12px_30px_rgba(74,16,21,0.1)]">
+    <div className="space-y-4 rounded-[2rem] border border-ink/10 bg-cream-light p-7 text-center shadow-[0_12px_30px_rgba(74,16,21,0.1)]">
       <p className="label-caps text-ink/60">Sur devis</p>
       <h3 className="font-serif text-2xl text-ink">{title}</h3>
       <p className="text-sm leading-relaxed text-ink/75">

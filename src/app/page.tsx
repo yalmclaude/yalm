@@ -1,11 +1,10 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/HeroSection";
 
-// Home: a single screen (no scrolling): the header and the main photo with the title.
-// The other pages have their own tabs; legal links sit at the bottom of the photo.
+// Home: one composed screen (no scrolling on computers): header, then the hero.
 export default function HomePage() {
   return (
-    <div className="flex h-svh flex-col overflow-hidden">
+    <div className="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
       <SiteHeader />
       <main className="flex flex-1 flex-col bg-cream">
         <HeroSection />
