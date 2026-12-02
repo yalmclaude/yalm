@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: ProductWithImages; index?: n
   const { price, terms } = priceLine(product);
 
   return (
-    <Link href={`/produits/${product.slug}`} className="group block text-ink">
+    <Link href={`/produits/${product.slug}`} className="reveal group block text-ink">
       {coverUrl ? (
         <FramedPhoto src={coverUrl} alt={product.name} />
       ) : (

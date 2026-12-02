@@ -74,7 +74,7 @@ export default function ContactPage() {
       <main className="flex-1 bg-cream text-ink">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20">
           {/* Arch photo */}
-          <div className="arch mx-auto aspect-[3/4] w-full max-w-sm bg-beige-dark lg:max-w-none">
+          <div className="anim-photo arch mx-auto aspect-[3/4] w-full max-w-sm bg-beige-dark lg:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/galerie/miroir-photobooth-deco.webp"
@@ -84,7 +84,7 @@ export default function ContactPage() {
           </div>
 
           {/* Title and contact channels */}
-          <div className="min-w-0">
+          <div style={{ "--d": "0.2s" } as React.CSSProperties} className="anim-in min-w-0">
             <p className="label-caps text-taupe">Contact</p>
             <h1 className="mt-4 text-[clamp(2.8rem,6vw,4.6rem)] leading-[1.02]">Parlons de votre événement</h1>
             <p className="mt-5 max-w-md leading-relaxed text-ink/75">

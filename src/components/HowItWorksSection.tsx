@@ -24,7 +24,7 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
         <ol className={`mt-14 grid gap-6 sm:grid-cols-2 ${cols}`}>
           {steps.map((step, index) => {
             return (
-              <li key={step.id} className="rounded-[2rem] border border-ink/10 bg-cream-light px-6 py-10 text-center">
+              <li key={step.id} className="reveal rounded-[2rem] border border-ink/10 bg-cream-light px-6 py-10 text-center">
                 <p className="font-serif text-6xl leading-none text-taupe">
                   {String(index + 1).padStart(2, "0")}
                 </p>
@@ -35,7 +35,7 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
           })}
         </ol>
 
-        <div className="mt-20 flex flex-col items-center gap-6 rounded-[2rem] bg-ink px-8 py-12 text-center text-cream">
+        <div className="reveal mt-20 flex flex-col items-center gap-6 rounded-[2rem] bg-ink px-8 py-12 text-center text-cream">
           <p className="font-serif text-[clamp(2rem,4vw,3rem)] leading-tight">Prêt à réserver votre date ?</p>
           <p className="text-sm text-cream/75">Choisissez vos prestations ou posez-nous vos questions.</p>
           <div className="flex flex-wrap justify-center gap-3">

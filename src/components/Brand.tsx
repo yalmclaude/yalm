@@ -33,7 +33,7 @@ export function SectionTitle({
   const text = tone === "light" ? "text-cream" : "text-ink";
   const muted = tone === "light" ? "text-cream/60" : "text-taupe";
   return (
-    <div className="text-center">
+    <div className="anim-in text-center">
       <p className={`label-caps ${muted}`}>{eyebrow}</p>
       <h2 className={`mt-4 font-serif text-[clamp(2.8rem,6.5vw,4.8rem)] leading-[1.02] ${text}`}>{title}</h2>
       <Ornament tone={tone} className="mt-6" />

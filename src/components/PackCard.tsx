@@ -26,7 +26,7 @@ type PackCardData = {
 };
 
 const CARD =
-  "group flex h-full flex-col rounded-[2rem] border border-ink/10 bg-cream-light p-5 text-ink shadow-[0_24px_50px_-35px_rgba(78,13,21,0.45)] transition-colors duration-300 hover:border-ink/40 sm:p-6";
+  "reveal group flex h-full flex-col rounded-[2rem] border border-ink/10 bg-cream-light p-5 text-ink shadow-[0_24px_50px_-35px_rgba(78,13,21,0.45)] transition-colors duration-300 hover:border-ink/40 sm:p-6";
 
 export function PackCard({ pack }: { pack: PackCardData }) {
   const photos = packPhotos(pack);
