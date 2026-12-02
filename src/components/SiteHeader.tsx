@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { href: "/#formules", label: "Formules" },
-  { href: "/#prestations", label: "Prestations" },
-  { href: "/#comment-ca-marche", label: "Comment ça marche ?" },
+  { href: "/prestations", label: "Prestations" },
+  { href: "/formules", label: "Formules" },
+  { href: "/comment-ca-marche", label: "Comment ça marche ?" },
+  { href: "/contact", label: "Contact" },
 ];
 
 // The bar hides while scrolling down and comes back on scroll up, turning frosted once
