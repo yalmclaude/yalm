@@ -8,8 +8,28 @@ import type { NextRequest } from "next/server";
 // pages stay reachable. Set to false and redeploy to reopen the site.
 const MAINTENANCE = true;
 
+// Private preview during maintenance: opening any page with ?apercu=<key> sets a cookie
+// that shows the real site on that device only (?apercu=off removes it).
+const PREVIEW_KEY = "67256f459feb";
+const PREVIEW_COOKIE = "yalm_apercu";
+
 export function proxy(request: NextRequest) {
   if (!MAINTENANCE || process.env.VERCEL_ENV !== "production") return NextResponse.next();
+
+  const asked = request.nextUrl.searchParams.get("apercu");
+  if (asked !== null) {
+    const clean = request.nextUrl.clone();
+    clean.searchParams.delete("apercu");
+    const res = NextResponse.redirect(clean);
+    if (asked === PREVIEW_KEY) {
+      res.cookies.set(PREVIEW_COOKIE, PREVIEW_KEY, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+    } else {
+      res.cookies.delete(PREVIEW_COOKIE);
+    }
+    return res;
+  }
+  if (request.cookies.get(PREVIEW_COOKIE)?.value === PREVIEW_KEY) return NextResponse.next();
+
   const url = request.nextUrl.clone();
   url.pathname = "/maintenance";
   return NextResponse.rewrite(url);
