@@ -27,9 +27,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-dm-serif);
-  --font-sans: var(--font-dm-sans);
-  --font-script: var(--font-dm-serif);
+  --font-serif: var(--font-marcellus);
+  --font-sans: var(--font-jost);
+  --font-script: var(--font-marcellus);
 }
 
 html {
@@ -39,19 +39,31 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-dm-sans), "DM Sans", Arial, Helvetica, sans-serif;
+  font-family: var(--font-jost), "Jost", Arial, Helvetica, sans-serif;
+  font-weight: 300;
+  font-synthesis: none;
+}
+
+/* One look everywhere: no italic accents. */
+em,
+i,
+.italic {
+  font-style: normal !important;
 }
 
 h1,
 h2,
 h3,
+h4,
 .font-serif {
-  font-family: var(--font-dm-serif), "DM Serif Display", Georgia, serif;
+  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .font-script {
-  font-family: var(--font-dm-serif), "DM Serif Display", Georgia, serif;
-  font-style: italic;
+  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
+  font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -59,7 +71,7 @@ h3,
 
 /* Small uppercase, widely spaced labels (VIDÉO, PHOTOGRAPHIE…). */
 .label-caps {
-  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-family: var(--font-jost), "Jost", sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -177,7 +189,7 @@ html.lenis body {
   overflow: hidden;
   border-radius: 999px;
   padding: 1rem 1.75rem;
-  font-family: var(--font-dm-sans), sans-serif;
+  font-family: var(--font-jost), sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;

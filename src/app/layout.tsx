@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Jost, Marcellus } from "next/font/google";
 import "./globals.css";
 import { CursorEffects } from "@/components/CursorEffects";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
-// Typography "H": DM Serif Display (titles, and in italic for the former script accents)
-// with DM Sans for text and labels.
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
+// Typography "E": Marcellus for titles, Jost (light) for text and labels. One look
+// everywhere: no italic or script accents inside a sentence.
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   weight: "400",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${dmSerif.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${marcellus.variable} ${jost.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
