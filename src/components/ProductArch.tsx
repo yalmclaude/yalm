@@ -20,8 +20,8 @@ function priceLine(product: ProductWithImages) {
   };
 }
 
-// One prestation in the staggered "arches" layout: an arch-topped photo with a thin
-// offset arch outline behind it, then its number, name, a short description and price.
+// One prestation in the staggered layout: a round photo inside a thin circle outline,
+// then its number, name, a short description and price.
 export function ProductArch({ product, number }: { product: ProductWithImages; number: number }) {
   const cover = product.images[0]?.url;
   const off = !product.isAvailable;
@@ -29,13 +29,13 @@ export function ProductArch({ product, number }: { product: ProductWithImages; n
 
   const body = (
     <>
-      <div className="relative mx-auto w-full max-w-[22rem]">
-        {/* Offset arch outline */}
+      <div className="relative mx-auto w-full max-w-[19rem]">
+        {/* Thin circle outline around the photo */}
         <span
           aria-hidden
-          className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full border border-bordeaux/25 transition-transform duration-700 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+          className="absolute -inset-3 rounded-full border border-bordeaux/25 transition-transform duration-700 group-hover:scale-[1.03]"
         />
-        <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-beige-dark">
+        <div className="relative aspect-square overflow-hidden rounded-full bg-beige-dark">
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -50,7 +50,7 @@ export function ProductArch({ product, number }: { product: ProductWithImages; n
         </div>
       </div>
 
-      <div className="mx-auto mt-9 max-w-[22rem] text-center">
+      <div className="mx-auto mt-12 max-w-[20rem] text-center">
         <p className="label-caps text-bordeaux/45">{String(number).padStart(2, "0")}</p>
         <h4 className="mt-3 font-serif text-2xl tracking-[0.02em]">{product.name}</h4>
         {product.description && (
@@ -81,11 +81,11 @@ export function ProductArch({ product, number }: { product: ProductWithImages; n
   );
 }
 
-// Two columns where every second item sits lower, so the arches read left, right-lower,
-// left, right-lower… One column on phones.
+// Two columns, the right one set a little lower, with generous space between the
+// circles. One column on phones.
 export function ArchGrid({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-5xl gap-y-20 sm:grid-cols-2 sm:gap-x-20 sm:gap-y-24 sm:pb-40 lg:gap-x-32 sm:[&>*:nth-child(even)]:translate-y-40">
+    <div className="mx-auto grid max-w-5xl gap-y-24 sm:grid-cols-2 sm:gap-x-24 sm:gap-y-32 sm:pb-32 lg:gap-x-40 sm:[&>*:nth-child(even)]:translate-y-32">
       {children}
     </div>
   );
