@@ -32,6 +32,38 @@ export const LEGAL = {
   },
 };
 
+/* Companies linked to YALM Events, listed on the "Mentions légales" page (source : fiches
+   Societe.com / RNE, décembre 2026). */
+export const RELATED_COMPANIES = [
+  {
+    name: "AKSNAYIS CORPORATION",
+    role: "Présidente de YALM Events et directrice générale d'AK FRAGRANCE",
+    details: [
+      ["SIREN", "994 967 818"],
+      ["Dirigeants", "Abdennour Almabouada, Mohamed-Yacine Zetat, Mouna Chekima"],
+    ],
+  },
+  {
+    name: "AK FRAGRANCE",
+    role: "Société liée (même directrice générale : AKSNAYIS CORPORATION)",
+    details: [
+      ["Forme juridique", "Société par actions simplifiée (SAS) au capital de 1 000 €"],
+      ["Siège social", "5 rue des Heuruelles Brunes, 95000 Cergy"],
+      ["SIREN", "105 089 734"],
+      ["SIRET du siège", "105 089 734 00013"],
+      ["N° de TVA intracommunautaire", "FR08 105 089 734"],
+      ["Code NAF / APE", "4791B — Vente à distance sur catalogue spécialisé"],
+      ["Date de création", "19 mai 2026"],
+      ["Président", "Aymane Ould Teibe"],
+      ["Directeur général", "AKSNAYIS CORPORATION"],
+      [
+        "Activité",
+        "Achat, importation, exportation, vente en gros, demi-gros et au détail, par tous moyens et sur tous supports, de parfums, eaux de toilette, produits cosmétiques, produits de soins, produits d'hygiène et de beauté, ainsi que de tous accessoires et articles non réglementés s'y rapportant.",
+      ],
+    ],
+  },
+] as const;
+
 /* Business rules quoted in the CGV (/cgv), taken from YALM Events' "Contrat de prestations de services
    événementiels". */
 export const CGV_RULES = {
