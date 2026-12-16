@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SectionTitle, SiteFooter } from "@/components/Brand";
-import { LEGAL, RELATED_COMPANIES } from "@/lib/legal";
+import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Mentions légales — YALM Events",
@@ -44,21 +44,6 @@ export default function MentionsLegalesPage() {
               Contact : <a href={`mailto:${LEGAL.email}`} className="underline">{LEGAL.email}</a> · {LEGAL.phone}
             </p>
             <p>Directeur de la publication : {fill(LEGAL.publicationDirector)}</p>
-          </Section>
-
-          <Section title="Sociétés liées">
-            {RELATED_COMPANIES.map((c) => (
-              <div key={c.name} className="mt-4 first:mt-0">
-                <p>
-                  <strong>{c.name}</strong> — {c.role}
-                </p>
-                {c.details.map(([label, value]) => (
-                  <p key={label}>
-                    {label} : {value}
-                  </p>
-                ))}
-              </div>
-            ))}
           </Section>
 
           <Section title="Hébergement">
