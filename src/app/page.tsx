@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/Brand";
 import { getHomeVideos } from "@/lib/settings";
+import { CGV_RULES } from "@/lib/legal";
 
 // Rendered on every request so videos added in the admin show up immediately.
 export const dynamic = "force-dynamic";
@@ -42,11 +43,14 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {rest.map((v) => (
-          <section key={v.url} className="relative h-svh w-full overflow-hidden bg-black">
+        {rest.map((v, i) => (
+          <div key={v.url}>
+            <Interlude index={i} />
+          <section className="relative h-svh w-full overflow-hidden bg-black">
             <FullVideo url={v.url} title={v.title} />
             {v.title && <Caption text={v.title} />}
           </section>
+          </div>
         ))}
       </main>
       <SiteFooter />
@@ -74,5 +78,57 @@ function Caption({ text }: { text: string }) {
     <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-10 pt-24 text-center text-lg tracking-[0.04em] text-cream sm:text-2xl">
       {text}
     </p>
+  );
+}
+
+// Short bands placed between two videos, cycling through what YALM offers. Facts only
+// (services, the online coffret, the CGV rules).
+const INTERLUDES = [
+  {
+    eyebrow: "Ce que nous faisons",
+    title: "Un seul interlocuteur pour tout votre événement",
+    items: [
+      { k: "Souvenirs", v: "Photobooth, photobooth 360°, box photo et livre d'or audio" },
+      { k: "Décor", v: "Décoration et signalétique personnalisées à vos prénoms et à vos couleurs" },
+      { k: "Images", v: "Photo et vidéo pour garder chaque moment de la journée" },
+    ],
+  },
+  {
+    eyebrow: "Après la fête",
+    title: "Tous vos souvenirs réunis dans un coffret en ligne",
+    items: [
+      { k: "Photos & vidéos", v: "Les images de votre événement rassemblées au même endroit" },
+      { k: "Messages audio", v: "Les mots laissés par vos invités dans le livre d'or" },
+      { k: "Privé", v: "Accessible uniquement avec votre identifiant et votre code" },
+    ],
+  },
+  {
+    eyebrow: "Bon à savoir",
+    title: "Réserver avec YALM, simplement",
+    items: [
+      { k: `${CGV_RULES.depositPercent} %`, v: "d'acompte pour bloquer votre date" },
+      { k: `${CGV_RULES.includedTravelKm} km`, v: "de déplacement inclus autour de Cergy" },
+      { k: `${CGV_RULES.filesKeptMonths} mois`, v: "de conservation de vos photos et vidéos" },
+    ],
+  },
+];
+
+function Interlude({ index }: { index: number }) {
+  const it = INTERLUDES[index % INTERLUDES.length];
+  return (
+    <section className="bg-cream px-5 py-16 text-bordeaux sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-5xl text-center">
+        <p className="label-caps text-bordeaux/55">{it.eyebrow}</p>
+        <h2 className="mx-auto mt-4 max-w-2xl font-serif text-[clamp(1.4rem,3vw,2rem)] leading-snug">{it.title}</h2>
+        <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+          {it.items.map((x) => (
+            <div key={x.k} className="border-t border-bordeaux/15 pt-5">
+              <p className="font-serif text-xl">{x.k}</p>
+              <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-bordeaux/70">{x.v}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
