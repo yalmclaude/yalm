@@ -45,7 +45,7 @@ export function HomeVideosAdmin() {
         handleUploadUrl: "/api/admin/coffret-upload",
         onUploadProgress: (e) => setProgress(Math.round(e.percentage)),
       });
-      await save([...videos, { url: blob.url, title: file.name.replace(/\.[^.]+$/, "") }]);
+      await save([...videos, { url: blob.url, title: "" }]);
     } catch (e) {
       setMessage(`Échec de l'envoi : ${(e as Error).message}`);
     } finally {
