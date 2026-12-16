@@ -28,7 +28,14 @@ export function HomeVideosAdmin() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ videos: next }),
     });
-    setMessage(res.ok ? "Enregistré" : "Erreur : la modification n'a pas été enregistrée");
+    const data = await res.json().catch(() => ({}));
+    setMessage(
+      !res.ok
+        ? "Erreur : la modification n'a pas été enregistrée"
+        : data.deleted
+          ? `Enregistré · ${data.deleted} fichier${data.deleted > 1 ? "s" : ""} supprimé${data.deleted > 1 ? "s" : ""} du stockage`
+          : "Enregistré",
+    );
   }
 
   async function onFile(file: File | undefined) {
@@ -43,6 +50,7 @@ export function HomeVideosAdmin() {
       const blob = await upload(`accueil/${file.name}`, file, {
         access: "public",
         handleUploadUrl: "/api/admin/coffret-upload",
+        multipart: file.size > 8 * 1024 * 1024,
         onUploadProgress: (e) => setProgress(Math.round(e.percentage)),
       });
       await save([...videos, { url: blob.url, title: "" }]);
@@ -98,7 +106,9 @@ export function HomeVideosAdmin() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => save(videos.filter((_, k) => k !== i))}
+                  onClick={() => {
+                    if (window.confirm("Retirer cette vidéo ? Le fichier sera supprimé définitivement.")) save(videos.filter((_, k) => k !== i));
+                  }}
                   className="ml-auto rounded-lg border border-red-300 px-3 py-1.5 text-red-700"
                 >
                   Retirer
