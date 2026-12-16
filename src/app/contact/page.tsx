@@ -77,7 +77,7 @@ export default function ContactPage() {
             <p className="label-caps text-bordeaux/55">Contact</p>
             <h1 className="mt-4 font-serif text-[clamp(2.4rem,6vw,4rem)] leading-[1.05]">
               Parlons de
-              <span className="mt-1 block font-script text-[1.25em] leading-[1]">votre événement</span>
+              <span className="mt-1 block font-script leading-[1.05]">votre événement</span>
             </h1>
             <p className="mt-6 max-w-md leading-relaxed text-bordeaux/75">
               Mariage, anniversaire, soirée d&apos;entreprise… Dites-nous votre date et vos envies : nous vous

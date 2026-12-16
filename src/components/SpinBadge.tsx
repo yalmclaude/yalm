@@ -20,7 +20,7 @@ export function SpinBadge({
         <defs>
           <path id={id} d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0" />
         </defs>
-        <text fill="currentColor" className="font-script text-[23px]">
+        <text fill="currentColor" className="font-script text-[14px]">
           <textPath href={`#${id}`} textLength="192" lengthAdjust="spacing">
             {text} <tspan className="font-sans text-[8px]">✦</tspan>
           </textPath>

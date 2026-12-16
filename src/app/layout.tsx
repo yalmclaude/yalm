@@ -1,27 +1,22 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Hurricane, Montserrat } from "next/font/google";
+import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import { CursorEffects } from "@/components/CursorEffects";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Typography "H": DM Serif Display (titles, and in italic for the former script accents)
+// with DM Sans for text and labels.
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-// Brush signature used for headlines, matching the "Créons ensemble vos moments inoubliables" banner.
-const hurricane = Hurricane({
-  variable: "--font-hurricane",
-  subsets: ["latin"],
   weight: "400",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -46,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cormorant.variable} ${montserrat.variable} ${hurricane.variable} h-full antialiased`}
+      className={`${dmSerif.variable} ${dmSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
