@@ -9,6 +9,7 @@ import { balanceDue } from "@/lib/billing-calc";
 import { PacksAdmin } from "@/components/PacksAdmin";
 import { HowItWorksAdmin } from "@/components/HowItWorksAdmin";
 import { HomeVideosAdmin } from "@/components/HomeVideosAdmin";
+import { StorageCleanupAdmin } from "@/components/StorageCleanupAdmin";
 import { ProductImageGalleryAdmin } from "@/components/ProductImageGalleryAdmin";
 
 type Category = {
@@ -683,6 +684,10 @@ export function AdminDashboard() {
 
       <section className="mt-10">
         <HomeVideosAdmin />
+      </section>
+
+      <section className="mt-10">
+        <StorageCleanupAdmin />
       </section>
 
       <section className="mt-10">
