@@ -32,14 +32,10 @@ export default function MentionsLegalesPage() {
               Le site {LEGAL.siteUrl.replace("https://", "")} est édité par <strong>{LEGAL.companyName}</strong>,{" "}
               {LEGAL.legalForm}{" "}au capital de {fill(LEGAL.capital)}, représentée par {fill(LEGAL.owner)}.
             </p>
-            <p>Direction générale : {LEGAL.generalManager}</p>
             <p>Siège social : {LEGAL.address}</p>
             <p>SIREN : {LEGAL.siren} — SIRET : {LEGAL.siret}</p>
             {LEGAL.rcsOrRm && <p>Immatriculation : {LEGAL.rcsOrRm}</p>}
             <p>N° de TVA intracommunautaire : {LEGAL.vatNumber}</p>
-            <p>Code NAF / APE : {LEGAL.naf}</p>
-            <p>Date de création : {LEGAL.createdAt}</p>
-            <p>Activité : {LEGAL.activity}</p>
             <p>
               Contact : <a href={`mailto:${LEGAL.email}`} className="underline">{LEGAL.email}</a> · {LEGAL.phone}
             </p>

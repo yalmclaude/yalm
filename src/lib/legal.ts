@@ -7,13 +7,7 @@ export const LEGAL = {
   companyName: "YALM Events",
   legalForm: "société par actions simplifiée (SAS)",
   capital: "1 000 €",
-  // Dirigeants (source : fiche Societe.com / RNE, décembre 2026).
-  owner: "sa présidente, la société AKSNAYIS CORPORATION (SAS, SIREN 994 967 818)",
-  generalManager: "Jonathan Loquemanique, directeur général",
-  activity:
-    "Organisation, conception et coordination d'événements privés et festifs (mariages, anniversaires, baby showers et autres événements) ; location de matériel événementiel (photobooth, mobilier, décoration, bars à thème, fontaines) ; prestations de décoration, d'animation et de scénographie personnalisée.",
-  naf: "9329Z — Autres activités récréatives et de loisirs",
-  createdAt: "1er juin 2026",
+  owner: "Jonathan Loquemanique, directeur général",
   address: "10 passage d'Adrienne, 95000 Cergy",
   siren: "105 185 342",
   siret: "105 185 342 00018",
