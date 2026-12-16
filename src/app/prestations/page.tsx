@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ArchGrid, ProductArch } from "@/components/ProductArch";
+import { ProductPath } from "@/components/ProductPath";
 import { SectionTitle, SiteFooter } from "@/components/Brand";
 
 export const metadata: Metadata = { title: "Nos prestations — YALM Events" };
@@ -39,11 +39,7 @@ export default async function PrestationsPage() {
                   </h3>
                   <span className="label-caps text-bordeaux/50">({String(available.length).padStart(2, "0")})</span>
                 </div>
-                <ArchGrid>
-                  {available.map((product, index) => (
-                    <ProductArch key={product.id} product={product} number={index + 1} />
-                  ))}
-                </ArchGrid>
+                <ProductPath products={available} />
               </div>
             );
           })}
@@ -53,11 +49,7 @@ export default async function PrestationsPage() {
               <h3 className="mb-10 border-b border-bordeaux/10 pb-4 font-serif text-xl uppercase tracking-[0.08em] text-bordeaux/40 sm:text-2xl">
                 Bientôt de retour
               </h3>
-              <ArchGrid>
-                {unavailable.map((product, index) => (
-                  <ProductArch key={product.id} product={product} number={index + 1} />
-                ))}
-              </ArchGrid>
+              <ProductPath products={unavailable} />
             </div>
           )}
         </section>
