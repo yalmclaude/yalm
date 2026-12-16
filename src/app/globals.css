@@ -27,9 +27,9 @@
   --color-beige-dark: var(--beige-dark);
   --color-beige: var(--beige);
   --color-beige-deep: var(--beige-deep);
-  --font-serif: var(--font-marcellus);
-  --font-sans: var(--font-jost);
-  --font-script: var(--font-marcellus);
+  --font-serif: var(--font-montserrat);
+  --font-sans: var(--font-montserrat);
+  --font-script: var(--font-montserrat);
 }
 
 html {
@@ -39,7 +39,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jost), "Jost", Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-weight: 300;
   font-synthesis: none;
 }
@@ -56,13 +56,13 @@ h2,
 h3,
 h4,
 .font-serif {
-  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-script {
-  font-family: var(--font-marcellus), "Marcellus", Georgia, serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
@@ -71,7 +71,7 @@ h4,
 
 /* Small uppercase, widely spaced labels (VIDÉO, PHOTOGRAPHIE…). */
 .label-caps {
-  font-family: var(--font-jost), "Jost", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -189,7 +189,7 @@ html.lenis body {
   overflow: hidden;
   border-radius: 999px;
   padding: 1rem 1.75rem;
-  font-family: var(--font-jost), sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;

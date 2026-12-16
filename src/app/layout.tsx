@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Jost, Marcellus } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { CursorEffects } from "@/components/CursorEffects";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
-// Typography "E": Marcellus for titles, Jost (light) for text and labels. One look
-// everywhere: no italic or script accents inside a sentence.
-const marcellus = Marcellus({
-  variable: "--font-marcellus",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const jost = Jost({
-  variable: "--font-jost",
+// Montserrat everywhere (titles and text), in light weights. No italic or script
+// accents inside a sentence.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
 });
@@ -40,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${marcellus.variable} ${jost.variable} h-full antialiased`}
+      className={`${montserrat.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
