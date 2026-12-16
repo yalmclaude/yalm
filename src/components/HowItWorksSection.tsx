@@ -22,10 +22,10 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
             {steps.map((step, index) => {
               const content = (
                 <div className="step-card group relative h-full rounded-[2rem] border border-bordeaux/15 bg-cream-light p-8 transition-[transform,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:scale-105 hover:border-bordeaux hover:bg-bordeaux hover:shadow-[0_30px_60px_-25px_rgba(78,13,21,0.65)] sm:p-10">
-                  <span className="step-num block font-serif text-[clamp(4.5rem,8vw,7rem)] leading-none text-stroke-bordeaux">
+                  <span className="step-num block font-serif text-[clamp(3rem,5vw,4.2rem)] leading-none text-stroke-bordeaux">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-4 font-serif text-3xl text-bordeaux transition-colors duration-500 group-hover:text-cream">
+                  <h3 className="mt-5 font-serif text-2xl text-bordeaux transition-colors duration-500 group-hover:text-cream">
                     {step.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-bordeaux/70 transition-colors duration-500 group-hover:text-cream/80">

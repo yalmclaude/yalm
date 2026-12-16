@@ -75,7 +75,7 @@ export default function ContactPage() {
           {/* Introduction and photo */}
           <div>
             <p className="label-caps text-bordeaux/55">Contact</p>
-            <h1 className="mt-4 font-serif text-[clamp(2.4rem,6vw,4rem)] leading-[1.05]">
+            <h1 className="mt-5 font-serif text-[clamp(2rem,4vw,3rem)] leading-[1.15]">
               Parlons de
               <span className="mt-1 block font-script leading-[1.05]">votre événement</span>
             </h1>

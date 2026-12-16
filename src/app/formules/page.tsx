@@ -26,13 +26,13 @@ export default async function FormulesPage() {
             <p
               aria-hidden
               data-parallax="0.4"
-              className="pointer-events-none absolute -right-[5%] top-6 select-none font-script text-[clamp(9rem,26vw,24rem)] leading-none text-bordeaux/[0.05]"
+              className="pointer-events-none absolute -right-[5%] top-6 select-none font-script text-[clamp(6rem,16vw,14rem)] leading-none text-bordeaux/[0.05]"
             >
               formules
             </p>
             <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
               <SectionTitle index="02" eyebrow="Des offres combinées" title="Nos formules" align="left" />
-              <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {packs.map((pack) => (
                   <PackCard key={pack.id} pack={pack} />
                 ))}

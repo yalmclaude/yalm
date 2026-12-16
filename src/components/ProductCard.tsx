@@ -55,7 +55,7 @@ export function ProductCard({ product, index = 0 }: { product: ProductWithImages
             </div>
           )}
           <div className="pt-5">
-            <h4 className="font-serif text-2xl text-bordeaux/60">{product.name}</h4>
+            <h4 className="font-serif text-xl text-bordeaux/60">{product.name}</h4>
             <span className="mt-3 inline-block rounded-full bg-beige-dark px-3 py-1.5 text-[0.7rem] uppercase tracking-wide text-bordeaux/60">
               Bientôt de retour
             </span>
@@ -89,7 +89,7 @@ export function ProductCard({ product, index = 0 }: { product: ProductWithImages
         </div>
         <div className="pt-5">
           <div className="flex items-baseline justify-between gap-4">
-            <h4 className="font-serif text-2xl leading-tight text-bordeaux">{product.name}</h4>
+            <h4 className="font-serif text-xl leading-snug text-bordeaux">{product.name}</h4>
             <span className="shrink-0 font-semibold text-bordeaux">{price}</span>
           </div>
           <div className="mt-3 flex items-center gap-3">

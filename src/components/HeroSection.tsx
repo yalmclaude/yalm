@@ -23,7 +23,7 @@ export function HeroSection() {
         <div className="relative mt-8 grid items-center gap-14 lg:mt-14 lg:grid-cols-12 lg:gap-6">
           {/* Headline column: three equal uppercase lines, then copy + CTAs */}
           <div className="relative z-10 lg:col-span-7 lg:pb-6">
-            <h1 className="font-serif uppercase leading-[0.9] tracking-[-0.03em] text-bordeaux text-[clamp(2.2rem,9.6vw,6rem)] lg:text-[clamp(3.2rem,5.3vw,5.4rem)]">
+            <h1 className="font-serif uppercase leading-[1.15] tracking-[0.02em] text-bordeaux text-[clamp(1.7rem,6vw,3rem)] lg:text-[clamp(2.2rem,3.3vw,3.4rem)]">
               <span data-split className="block">
                 <SplitWords text="Créons ensemble" />
               </span>
@@ -34,7 +34,7 @@ export function HeroSection() {
                 <SplitWords text="inoubliables" />
               </span>
             </h1>
-            <p data-fade-up className="mt-8 max-w-md text-[0.95rem] leading-relaxed text-bordeaux/75 sm:mt-10">
+            <p data-fade-up className="mt-8 max-w-md text-[0.95rem] leading-loose leading-relaxed text-bordeaux/75 sm:mt-10">
               Photobooth, vidéo, décoration et signalétique sur mesure : nous imaginons chaque détail pour que
               votre jour reste gravé.
             </p>

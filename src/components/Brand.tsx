@@ -46,7 +46,7 @@ export function SectionTitle({
         </div>
         <h2
           data-split
-          className="font-script mt-4 text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[1] -tracking-[0.01em]"
+          className="font-script mt-5 text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.15] tracking-[0.01em]"
         >
           <SplitWords text={title} />
         </h2>
@@ -57,7 +57,7 @@ export function SectionTitle({
   return (
     <div className="text-center">
       <p className={`label-caps ${muted}`}>{eyebrow}</p>
-      <h2 data-split className={`font-script mt-1 text-5xl leading-tight sm:text-6xl ${text}`}>
+      <h2 data-split className={`font-script mt-2 text-3xl leading-tight sm:text-4xl ${text}`}>
         <SplitWords text={title} />
       </h2>
       <Ornament tone={tone} className="mt-3" />

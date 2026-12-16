@@ -34,12 +34,12 @@ export default async function PrestationsPage() {
             return (
               <div key={category.id} className="mt-16 sm:mt-20">
                 <div data-fade-up className="mb-10 flex items-end justify-between gap-6 border-b border-bordeaux/15 pb-4">
-                  <h3 className="font-serif text-3xl uppercase tracking-[-0.01em] text-bordeaux sm:text-5xl">
+                  <h3 className="font-serif text-xl uppercase tracking-[0.08em] text-bordeaux sm:text-2xl">
                     {category.name}
                   </h3>
                   <span className="label-caps text-bordeaux/50">({String(available.length).padStart(2, "0")})</span>
                 </div>
-                <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
                   {available.map((product, index) => (
                     <ProductCard key={product.id} product={product} index={index} />
                   ))}
@@ -50,10 +50,10 @@ export default async function PrestationsPage() {
 
           {unavailable.length > 0 && (
             <div className="mt-20">
-              <h3 className="mb-10 border-b border-bordeaux/10 pb-4 font-serif text-3xl uppercase text-bordeaux/40 sm:text-4xl">
+              <h3 className="mb-10 border-b border-bordeaux/10 pb-4 font-serif text-xl uppercase tracking-[0.08em] text-bordeaux/40 sm:text-2xl">
                 Bientôt de retour
               </h3>
-              <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
                 {unavailable.map((product, index) => (
                   <ProductCard key={product.id} product={product} index={index} />
                 ))}

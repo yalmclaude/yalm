@@ -19,7 +19,7 @@ export function ServicesMarquee() {
         <Marquee>
           {SERVICES.map((s) => (
             <span key={s} className="flex items-center">
-              <span className="px-6 font-serif text-3xl uppercase tracking-[-0.01em] sm:px-10 sm:text-5xl">{s}</span>
+              <span className="px-6 font-serif text-xl uppercase tracking-[0.08em] sm:px-10 sm:text-3xl">{s}</span>
               <span className="text-lg text-cream/50 sm:text-2xl">✦</span>
             </span>
           ))}
@@ -29,7 +29,7 @@ export function ServicesMarquee() {
         <Marquee reverse>
           {SERVICES.map((s) => (
             <span key={s} className="flex items-center">
-              <span className="font-script px-6 text-3xl leading-none text-bordeaux/70 sm:px-10 sm:text-4xl">{s}</span>
+              <span className="font-script px-6 text-xl leading-none text-bordeaux/70 sm:px-10 sm:text-2xl">{s}</span>
               <span className="text-bordeaux/30">✦</span>
             </span>
           ))}

@@ -46,7 +46,7 @@ export function PackCard({ pack }: { pack: PackCardData }) {
             <SpinBadge id={`badge-pack-${pack.slug}`}>★</SpinBadge>
           </div>
         )}
-        <h4 className="font-serif text-3xl leading-tight">
+        <h4 className="font-serif text-2xl leading-snug">
           {pack.name}
         </h4>
         <p className="mt-2 text-sm opacity-75">{pack.description}</p>
@@ -99,7 +99,7 @@ export function CustomFormulaCard({ minItems }: { minItems: number }) {
         <div className="mb-6">
           <SpinBadge id="badge-custom-formula" />
         </div>
-        <h4 className="font-serif text-3xl leading-tight">Formule personnalisée</h4>
+        <h4 className="font-serif text-2xl leading-snug">Formule personnalisée</h4>
         <p className="mt-2 flex-1 text-sm opacity-75">
           Composez votre propre formule à partir de {minItems} prestations, à un tarif avantageux.
         </p>
