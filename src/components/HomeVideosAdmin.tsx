@@ -65,7 +65,7 @@ export function HomeVideosAdmin() {
     <div>
       <h2 className="text-lg font-semibold text-anthracite">Vidéos de l&apos;accueil</h2>
       <p className="mt-1 text-sm text-anthracite/70">
-        Elles s&apos;affichent sur la page d&apos;accueil, en boucle et sans son. MP4 conseillé, moins d&apos;une minute.
+        Elles s&apos;affichent sur la page d&apos;accueil en plein écran, les unes sous les autres, en boucle et sans son. MP4 conseillé, moins d&apos;une minute.
         {` ${MAX} vidéos maximum.`}
       </p>
 
