@@ -8,6 +8,7 @@ import { parseCustomLines, type CustomLine } from "@/lib/pricing";
 import { balanceDue } from "@/lib/billing-calc";
 import { PacksAdmin } from "@/components/PacksAdmin";
 import { HowItWorksAdmin } from "@/components/HowItWorksAdmin";
+import { HomeVideosAdmin } from "@/components/HomeVideosAdmin";
 import { ProductImageGalleryAdmin } from "@/components/ProductImageGalleryAdmin";
 
 type Category = {
@@ -678,6 +679,10 @@ export function AdminDashboard() {
 
       <section className="mt-10">
         <HowItWorksAdmin />
+      </section>
+
+      <section className="mt-10">
+        <HomeVideosAdmin />
       </section>
 
       <section className="mt-10">
