@@ -20,23 +20,6 @@ function priceLine(product: ProductWithImages) {
   };
 }
 
-/* Geometry of the desktop "path" (in rem). Items alternate left / right, each one D lower
-   than the previous. Around each photo, a half circle of radius R faces the centre; an
-   S-shaped line joins the outer point of one half circle to the next one. */
-const WIDTH = 64; // container
-const PHOTO_W = 13;
-const PHOTO_H = 10;
-const SIDE = 3; // photo distance from the container edge
-const R = 15.5; // half-circle radius (wraps the photo and its text)
-const D = 17; // vertical step between two items
-const TOP = R + 1; // centre of the half circles
-
-const LIFT = 3.5; // photo + text block sits this much above the circle centre
-const cxLeft = SIDE + PHOTO_W / 2;
-const cxRight = WIDTH - SIDE - PHOTO_W / 2;
-const arcLeft = cxLeft + R; // outer point of a left item's half circle
-const arcRight = cxRight - R; // outer point of a right item's half circle
-
 function Info({ product, off }: { product: ProductWithImages; off: boolean }) {
   const { price, terms } = priceLine(product);
   return (
@@ -57,10 +40,15 @@ function Info({ product, off }: { product: ProductWithImages; off: boolean }) {
   );
 }
 
-function Photo({ product, off, className = "" }: { product: ProductWithImages; off: boolean; className?: string }) {
+// The photo itself is a half disc whose round side faces the centre of the page.
+function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boolean; side: "left" | "right" }) {
   const cover = product.images[0]?.url;
   return (
-    <div className={`overflow-hidden rounded-xl bg-beige-dark ${className}`}>
+    <div
+      className={`relative h-64 w-32 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-80 sm:w-40 lg:h-[26rem] lg:w-52 ${
+        side === "left" ? "rounded-r-full" : "rounded-l-full"
+      }`}
+    >
       {cover ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -94,87 +82,32 @@ function Wrap({ product, off, className, style, children }: {
   );
 }
 
+// Zigzag of half discs: left item (photo on the left, text beside it), then right item a
+// little lower (text, then the photo on the right), and so on.
 export function ProductPath({ products }: { products: ProductWithImages[] }) {
   if (products.length === 0) return null;
-  const height = TOP + (products.length - 1) * D + R + 1;
-
   return (
-    <>
-      {/* Desktop: the winding path */}
-      <div className="relative mx-auto hidden xl:block" style={{ width: `${WIDTH}rem`, height: `${height}rem` }}>
-        {products.slice(0, -1).map((p, i) => {
-          const fromLeft = i % 2 === 0;
-          return (
-            <svg
-              key={`line-${p.id}`}
-              aria-hidden
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute text-bordeaux/35"
-              style={{ left: `${arcLeft}rem`, width: `${arcRight - arcLeft}rem`, top: `${TOP + i * D}rem`, height: `${D}rem` }}
-            >
-              <path
-                d={fromLeft ? "M0 0 C45 0 55 100 100 100" : "M100 0 C55 0 45 100 0 100"}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-          );
-        })}
-
-        {products.map((p, i) => {
-          const left = i % 2 === 0;
-          const off = !p.isAvailable;
-          const cx = left ? cxLeft : cxRight;
-          const cy = TOP + i * D;
-          return (
-            <div key={p.id}>
-              {/* Half circle facing the centre */}
-              <span
-                aria-hidden
-                className="absolute border-bordeaux/35"
-                style={{
-                  top: `${cy - R}rem`,
-                  left: left ? `${cx}rem` : `${cx - R}rem`,
-                  width: `${R}rem`,
-                  height: `${2 * R}rem`,
-                  borderStyle: "solid",
-                  borderWidth: left ? "1.5px 1.5px 1.5px 0" : "1.5px 0 1.5px 1.5px",
-                  borderRadius: left ? `0 ${R}rem ${R}rem 0` : `${R}rem 0 0 ${R}rem`,
-                }}
-              />
-              <Wrap
-                product={p}
-                off={off}
-                className="absolute text-center"
-                style={{ left: `${cx - PHOTO_W / 2}rem`, top: `${cy - PHOTO_H / 2 - LIFT}rem`, width: `${PHOTO_W}rem` }}
-              >
-                <Photo product={p} off={off} className="h-[10rem] shadow-[0_20px_40px_-25px_rgba(78,13,21,0.5)]" />
-                <div className="mt-4">
-                  <Info product={p} off={off} />
-                </div>
-              </Wrap>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Phones and tablets: one column */}
-      <div className="mx-auto grid max-w-md gap-14 xl:hidden">
-        {products.map((p) => {
-          const off = !p.isAvailable;
-          return (
-            <Wrap key={p.id} product={p} off={off} className="text-center">
-              <Photo product={p} off={off} className="aspect-[13/10]" />
-              <div className="mt-4">
+    <div className="mx-auto grid max-w-6xl gap-y-16 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-20 lg:pb-48 lg:[&>*:nth-child(even)]:translate-y-48">
+      {products.map((p, i) => {
+        const left = i % 2 === 0;
+        const off = !p.isAvailable;
+        return (
+          <Wrap
+            key={p.id}
+            product={p}
+            off={off}
+            className={`flex items-center gap-6 sm:gap-10 ${left ? "" : "flex-row-reverse text-right"}`}
+          >
+            <HalfDisc product={p} off={off} side={left ? "left" : "right"} />
+            <div className="min-w-0">
+              <p className="label-caps text-bordeaux/45">{String(i + 1).padStart(2, "0")}</p>
+              <div className="mt-3">
                 <Info product={p} off={off} />
               </div>
-            </Wrap>
-          );
-        })}
-      </div>
-    </>
+            </div>
+          </Wrap>
+        );
+      })}
+    </div>
   );
 }
