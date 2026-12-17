@@ -1,3 +1,4 @@
+import { CONTACT_PHONE } from "@/lib/contact";
 import Link from "next/link";
 import type { Product } from "@prisma/client";
 import { formatPrice, parseDurationOptions, paymentTermsLabel } from "@/lib/format";
@@ -6,7 +7,7 @@ import { canBuy, canRent, startingPrice } from "@/lib/pricing";
 type ProductWithImages = Product & { images: { url: string }[] };
 
 function priceLine(product: ProductWithImages) {
-  if (product.quoteOnly) return { price: "Sur devis", terms: "Appelez-nous" };
+  if (product.quoteOnly) return { price: "Sur devis", terms: `Au ${CONTACT_PHONE}` };
   const start = startingPrice(product);
   const hasFrom = start.hasRange || parseDurationOptions(product.durationOptions).length > 1;
   return {

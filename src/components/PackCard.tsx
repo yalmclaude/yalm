@@ -1,3 +1,4 @@
+import { CONTACT_PHONE } from "@/lib/contact";
 import Link from "next/link";
 import { formatPrice, parseDurationOptions, paymentTermsLabel, startingPriceCents } from "@/lib/format";
 import { Reveal } from "@/components/Reveal";
@@ -69,7 +70,7 @@ export function PackCard({ pack }: { pack: PackCardData }) {
           {pack.quoteOnly ? (
             <>
               <span className="font-semibold">Sur devis</span>
-              <span className="text-right text-xs opacity-70">Appelez-nous</span>
+              <span className="text-right text-xs opacity-70">Au {CONTACT_PHONE}</span>
             </>
           ) : (
             <>
