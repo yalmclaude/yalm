@@ -68,7 +68,7 @@ const SCENES: Scene[] = [
     key: "intro",
     chapter: "Intro",
     ms: 7000,
-    voice: `Bienvenue chez YALM Events. Voici comment fonctionne notre site, de votre choix jusqu'à vos souvenirs.`,
+    voice: `Votre événement mérite d'être inoubliable. Chez YALM Events, on s'occupe de tout pour que vous n'ayez qu'une chose à faire : profiter ! Découvrez comment ça marche, en quelques clics.`,
     render: () => (
       <div className="flex h-full flex-col items-center justify-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,7 +86,7 @@ const SCENES: Scene[] = [
     key: "choose",
     chapter: "Choisir",
     ms: 11000,
-    voice: `Première étape : choisissez vos prestations. Parcourez le catalogue : photobooth, photobooth 360, livre d'or audio, décoration… ou choisissez une formule qui en réunit plusieurs. Vous pouvez aussi composer votre formule personnalisée.`,
+    voice: `Tout commence par vos envies ! Photobooth, photobooth 360, livre d'or audio, décoration sur mesure… Piochez ce qui vous fait rêver, choisissez une formule déjà prête, ou composez la vôtre !`,
     render: () => (
       <Split
         caption={
@@ -121,7 +121,7 @@ const SCENES: Scene[] = [
     key: "date",
     chapter: "Date",
     ms: 9500,
-    voice: `Ensuite, indiquez la date de votre événement. Le site vérifie tout de suite si la prestation est disponible ce jour-là.`,
+    voice: `Une date en tête ? Indiquez-la, et le site vous dit instantanément si c'est disponible. Simple, rapide, sans attendre !`,
     render: () => (
       <Split
         caption={
@@ -158,7 +158,7 @@ const SCENES: Scene[] = [
     key: "pay",
     chapter: "Réserver",
     ms: 11000,
-    voice: `Réservez pour bloquer votre date : renseignez vos coordonnées, puis réglez un acompte de ${DEPOSIT} %, ou la totalité. Le paiement par carte est entièrement sécurisé.`,
+    voice: `Coup de cœur ? Réservez tout de suite ! Un acompte de ${DEPOSIT} %, ou la totalité si vous préférez, et votre date est à vous. Le paiement est rapide et entièrement sécurisé.`,
     render: () => (
       <Split
         caption={
@@ -199,7 +199,7 @@ const SCENES: Scene[] = [
     key: "email",
     chapter: "Confirmation",
     ms: 10000,
-    voice: `Votre date est bloquée ! Vous recevez aussitôt un email de confirmation avec le récapitulatif, et nous vous recontactons pour préparer votre événement.`,
+    voice: `Et voilà, c'est réservé ! Vous recevez aussitôt votre confirmation par email, et notre équipe vous contacte pour préparer chaque détail avec vous.`,
     render: () => (
       <Split
         caption={
@@ -232,7 +232,7 @@ const SCENES: Scene[] = [
     key: "balance",
     chapter: "Solde",
     ms: 11000,
-    voice: `Avant l'événement, vous recevez par email un lien pour régler le solde en ligne, au plus tard ${BALANCE_DAYS} jours avant la date. Pour une prestation sur devis, c'est le même principe.`,
+    voice: `Pour le solde, rien de plus simple : un lien vous arrive par email, à régler en ligne jusqu'à ${BALANCE_DAYS} jours avant le grand jour. Même principe pour nos prestations sur devis.`,
     render: () => (
       <Split
         caption={
@@ -268,7 +268,7 @@ const SCENES: Scene[] = [
     key: "dday",
     chapter: "Jour J",
     ms: 9000,
-    voice: `Le jour J, nous installons vos prestations sur place. Vos invités prennent la pose, s'amusent, et vous laissent leurs messages.`,
+    voice: `Le grand jour est arrivé ! On installe tout sur place, et la magie opère : vos invités prennent la pose, rient, dansent… et vous laissent des messages pleins d'émotion.`,
     render: () => (
       <Split
         caption={
@@ -305,7 +305,7 @@ const SCENES: Scene[] = [
     key: "coffret",
     chapter: "Coffret",
     ms: 11500,
-    voice: `Après la fête, retrouvez vos photos, vos vidéos et les messages audio de vos invités dans votre coffret souvenir en ligne, accessible avec votre identifiant et votre code.`,
+    voice: `Et la fête continue ! Retrouvez toutes vos photos, vos vidéos et les messages de vos invités dans votre coffret souvenir en ligne, rien que pour vous, à revivre encore et encore.`,
     render: () => (
       <Split
         caption={
@@ -346,7 +346,7 @@ const SCENES: Scene[] = [
     key: "end",
     chapter: "À vous",
     ms: 8000,
-    voice: `À vous de jouer ! Découvrez nos prestations, ou contactez-nous pour parler de votre événement.`,
+    voice: `Alors, prêts à créer des souvenirs inoubliables ? Découvrez nos prestations, ou parlons ensemble de votre événement. On a hâte de vous rencontrer !`,
     render: () => (
       <div className="flex h-full flex-col items-center justify-center text-center">
         <p className="v-in font-serif text-[clamp(1.4rem,3.2vw,2.4rem)] uppercase tracking-[0.06em]" style={d(0.1)}>
