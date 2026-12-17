@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SectionTitle } from "@/components/Brand";
+import { SiteExplainer } from "@/components/SiteExplainer";
 
 type Step = {
   id: string;
@@ -16,6 +17,10 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
     <section id="comment-ca-marche" className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle index="03" eyebrow="Le processus" title="Comment ça marche ?" align="left" />
+
+        <div className="mt-14 sm:mt-16">
+          <SiteExplainer />
+        </div>
 
         <div className="relative mt-14 sm:mt-16">
           <ol className="grid gap-12 sm:grid-cols-3 sm:gap-8">

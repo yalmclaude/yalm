@@ -435,3 +435,57 @@ html.lenis body {
     scroll-snap-type: y proximity;
   }
 }
+
+/* ───────── "Comment ça marche" motion video (SiteExplainer) ───────── */
+@keyframes v-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v-pop {
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes v-cursor {
+  0% { opacity: 0; transform: translate(60px, 50px); }
+  15% { opacity: 1; }
+  70% { transform: translate(0, 0) scale(1); }
+  80% { transform: translate(0, 0) scale(0.8); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes v-pick {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(78, 13, 21, 0); }
+  50% { box-shadow: 0 0 0 2px rgba(78, 13, 21, 0.9); }
+}
+@keyframes v-day {
+  to { background: #4e0d15; color: #fcf5ea; }
+}
+@keyframes v-press {
+  0%, 85% { transform: scale(1); }
+  92% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+@keyframes v-spark {
+  0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(40deg); }
+  100% { opacity: 0.8; transform: scale(1) rotate(80deg); }
+}
+@keyframes v-bar { from { width: 0; } to { width: 70%; } }
+@keyframes v-progress { from { width: 0; } to { width: 100%; } }
+
+.v-in { animation: v-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+.v-pop { animation: v-pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+.v-cursor { animation: v-cursor 1.4s cubic-bezier(0.3, 0.7, 0.3, 1) both; animation-delay: var(--d, 0s); }
+.v-pick { animation: v-pick 1s ease 2.6s both; }
+.v-day { animation: v-day 0.3s ease 2.1s forwards; }
+.v-press { animation: v-press 3.6s ease both; }
+.v-spark { animation: v-spark 1.2s ease both; animation-delay: var(--d, 0s); }
+.v-bar { width: 0; animation: v-bar 3s linear forwards; animation-delay: var(--d, 0s); }
+.v-progress { width: 0; animation: v-progress var(--dur, 5s) linear forwards; }
+.v-paused, .v-paused * { animation-play-state: paused !important; }
+.v-static * { animation: none !important; }
+.v-static .v-cursor { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .v-in, .v-pop, .v-cursor, .v-pick, .v-day, .v-press, .v-spark, .v-bar { animation: none !important; }
+  .v-cursor { display: none; }
+}
