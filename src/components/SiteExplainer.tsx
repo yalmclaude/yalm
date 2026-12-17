@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const DEPOSIT = 40;
 const BALANCE_DAYS = 7;
 
-type Scene = { key: string; chapter: string; ms: number; render: () => React.ReactNode };
+type Scene = { key: string; chapter: string; ms: number; voice: string; render: () => React.ReactNode };
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
@@ -67,7 +67,8 @@ const SCENES: Scene[] = [
   {
     key: "intro",
     chapter: "Intro",
-    ms: 4500,
+    ms: 7000,
+    voice: `Bienvenue chez YALM Events. Voici comment fonctionne notre site, de votre choix jusqu'à vos souvenirs.`,
     render: () => (
       <div className="flex h-full flex-col items-center justify-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,7 +85,8 @@ const SCENES: Scene[] = [
   {
     key: "choose",
     chapter: "Choisir",
-    ms: 6500,
+    ms: 11000,
+    voice: `Première étape : choisissez vos prestations. Parcourez le catalogue : photobooth, photobooth 360, livre d'or audio, décoration… ou choisissez une formule qui en réunit plusieurs. Vous pouvez aussi composer votre formule personnalisée.`,
     render: () => (
       <Split
         caption={
@@ -118,7 +120,8 @@ const SCENES: Scene[] = [
   {
     key: "date",
     chapter: "Date",
-    ms: 6500,
+    ms: 9500,
+    voice: `Ensuite, indiquez la date de votre événement. Le site vérifie tout de suite si la prestation est disponible ce jour-là.`,
     render: () => (
       <Split
         caption={
@@ -154,7 +157,8 @@ const SCENES: Scene[] = [
   {
     key: "pay",
     chapter: "Réserver",
-    ms: 7000,
+    ms: 11000,
+    voice: `Réservez pour bloquer votre date : renseignez vos coordonnées, puis réglez un acompte de ${DEPOSIT} %, ou la totalité. Le paiement par carte est entièrement sécurisé.`,
     render: () => (
       <Split
         caption={
@@ -194,7 +198,8 @@ const SCENES: Scene[] = [
   {
     key: "email",
     chapter: "Confirmation",
-    ms: 6000,
+    ms: 10000,
+    voice: `Votre date est bloquée ! Vous recevez aussitôt un email de confirmation avec le récapitulatif, et nous vous recontactons pour préparer votre événement.`,
     render: () => (
       <Split
         caption={
@@ -226,7 +231,8 @@ const SCENES: Scene[] = [
   {
     key: "balance",
     chapter: "Solde",
-    ms: 6000,
+    ms: 11000,
+    voice: `Avant l'événement, vous recevez par email un lien pour régler le solde en ligne, au plus tard ${BALANCE_DAYS} jours avant la date. Pour une prestation sur devis, c'est le même principe.`,
     render: () => (
       <Split
         caption={
@@ -261,7 +267,8 @@ const SCENES: Scene[] = [
   {
     key: "dday",
     chapter: "Jour J",
-    ms: 5500,
+    ms: 9000,
+    voice: `Le jour J, nous installons vos prestations sur place. Vos invités prennent la pose, s'amusent, et vous laissent leurs messages.`,
     render: () => (
       <Split
         caption={
@@ -297,7 +304,8 @@ const SCENES: Scene[] = [
   {
     key: "coffret",
     chapter: "Coffret",
-    ms: 7000,
+    ms: 11500,
+    voice: `Après la fête, retrouvez vos photos, vos vidéos et les messages audio de vos invités dans votre coffret souvenir en ligne, accessible avec votre identifiant et votre code.`,
     render: () => (
       <Split
         caption={
@@ -337,7 +345,8 @@ const SCENES: Scene[] = [
   {
     key: "end",
     chapter: "À vous",
-    ms: 5000,
+    ms: 8000,
+    voice: `À vous de jouer ! Découvrez nos prestations, ou contactez-nous pour parler de votre événement.`,
     render: () => (
       <div className="flex h-full flex-col items-center justify-center text-center">
         <p className="v-in font-serif text-[clamp(1.4rem,3.2vw,2.4rem)] uppercase tracking-[0.06em]" style={d(0.1)}>
@@ -359,28 +368,94 @@ const SCENES: Scene[] = [
   },
 ];
 
+// Best French voice the browser offers (natural / online voices first).
+function frenchVoice() {
+  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("fr"));
+  const rank = (v: SpeechSynthesisVoice) =>
+    (/natural|online|neural|google/i.test(v.name) ? 0 : 2) + (v.lang.toLowerCase() === "fr-fr" ? 0 : 1);
+  return voices.sort((x, y) => rank(x) - rank(y))[0] ?? null;
+}
+
+// How long a scene lasts: its own duration, or longer when its narration needs it.
+const sceneMs = (s: Scene) => Math.max(s.ms, s.voice.length * 62 + 1500);
+
 export function SiteExplainer() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceError, setVoiceError] = useState("");
+  const [run, setRun] = useState(0); // bump to replay the current scene from its start
   const started = useRef(0);
-  const remaining = useRef(SCENES[0].ms);
+  const remaining = useRef(sceneMs(SCENES[0]));
 
   const go = useCallback((i: number) => {
     const next = (i + SCENES.length) % SCENES.length;
-    remaining.current = SCENES[next].ms;
+    remaining.current = sceneMs(SCENES[next]);
     setIndex(next);
+    setRun((r) => r + 1);
   }, []);
 
+  // Without the voice: scenes advance on a timer (paused and resumed where they were).
   useEffect(() => {
     // With reduced motion, scenes only change when a chapter is clicked.
-    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (voiceOn || !playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     started.current = performance.now();
     const t = window.setTimeout(() => go(index + 1), remaining.current);
     return () => {
       window.clearTimeout(t);
       remaining.current = Math.max(0, remaining.current - (performance.now() - started.current));
     };
-  }, [index, playing, go]);
+  }, [index, playing, voiceOn, go]);
+
+  // With the voice: each scene is narrated, and the next one starts once it is said.
+  useEffect(() => {
+    if (!voiceOn || !playing) return;
+    const synth = window.speechSynthesis;
+    let next = 0;
+    const u = new SpeechSynthesisUtterance(SCENES[index].voice);
+    u.lang = "fr-FR";
+    u.rate = 0.95;
+    const v = frenchVoice();
+    if (v) u.voice = v;
+    u.onend = () => {
+      next = window.setTimeout(() => go(index + 1), 1200);
+    };
+    synth.cancel();
+    synth.speak(u);
+    // Safety net if the browser never reports the end of the sentence.
+    const fallback = window.setTimeout(() => go(index + 1), sceneMs(SCENES[index]) + 12000);
+    return () => {
+      window.clearTimeout(next);
+      window.clearTimeout(fallback);
+      u.onend = null;
+      synth.cancel();
+    };
+  }, [index, run, playing, voiceOn, go]);
+
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+
+  function toggleVoice() {
+    if (!("speechSynthesis" in window)) {
+      setVoiceError("La voix n'est pas disponible sur ce navigateur.");
+      return;
+    }
+    setVoiceError("");
+    if (voiceOn) {
+      window.speechSynthesis.cancel();
+      setVoiceOn(false);
+      remaining.current = sceneMs(SCENES[index]);
+      setRun((r) => r + 1);
+      return;
+    }
+    setVoiceOn(true);
+    setPlaying(true);
+    setRun((r) => r + 1); // replay this scene with its narration
+  }
+
+  function togglePlay() {
+    if (!playing && voiceOn) setRun((r) => r + 1); // the narration restarts with the scene
+    setPlaying((p) => !p);
+  }
 
   const scene = SCENES[index];
 
@@ -392,7 +467,7 @@ export function SiteExplainer() {
         }`}
       >
         <div className="aspect-[4/5] p-6 sm:aspect-video sm:p-12">
-          <div key={scene.key} className="h-full">
+          <div key={`${scene.key}-${run}`} className="h-full">
             {scene.render()}
           </div>
         </div>
@@ -400,13 +475,30 @@ export function SiteExplainer() {
         <button
           type="button"
           id="explainer-play"
-          onClick={() => setPlaying((p) => !p)}
+          onClick={togglePlay}
           aria-label={playing ? "Mettre en pause" : "Lire"}
           className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-cream/15 text-cream backdrop-blur transition-colors hover:bg-cream/25"
         >
           {playing ? "❚❚" : "▶"}
         </button>
+
+        <button
+          type="button"
+          id="explainer-voice"
+          onClick={toggleVoice}
+          aria-pressed={voiceOn}
+          className={`absolute bottom-4 left-4 flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.65rem] uppercase tracking-[0.16em] backdrop-blur transition-colors ${
+            voiceOn ? "bg-cream/15 text-cream hover:bg-cream/25" : "bg-cream text-bordeaux hover:bg-cream-light"
+          }`}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <path d="M11 5 6 9H3v6h3l5 4z" />
+            {voiceOn ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m16 9 6 6M22 9l-6 6" />}
+          </svg>
+          {voiceOn ? "Voix activée" : "Activer la voix"}
+        </button>
       </div>
+      {voiceError && <p className="mt-2 text-center text-sm text-bordeaux/70">{voiceError}</p>}
 
       {/* Chapters: one bar per scene, the current one fills over its duration */}
       <div className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${SCENES.length}, minmax(0, 1fr))` }}>
@@ -421,11 +513,11 @@ export function SiteExplainer() {
           >
             <span className="block h-1 overflow-hidden rounded-full bg-bordeaux/15">
               <span
-                key={i === index ? `${s.key}-on` : s.key}
+                key={i === index ? `${s.key}-on-${run}` : s.key}
                 className={`block h-full bg-bordeaux ${i < index ? "w-full" : i === index ? (playing ? "v-progress" : "w-1/2") : "w-0"} ${
                   playing ? "" : "v-paused"
                 }`}
-                style={i === index ? ({ "--dur": `${s.ms}ms` } as React.CSSProperties) : undefined}
+                style={i === index ? ({ "--dur": `${sceneMs(s)}ms` } as React.CSSProperties) : undefined}
               />
             </span>
             <span
