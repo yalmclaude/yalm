@@ -376,6 +376,9 @@ function frenchVoice() {
   return voices.sort((x, y) => rank(x) - rank(y))[0] ?? null;
 }
 
+// Recorded narration for scene i, served from public/voix/.
+const voiceFile = (i: number) => `/voix/${String(i + 1).padStart(2, "0")}-${SCENES[i].key}.mp3`;
+
 // How long a scene lasts: its own duration, or longer when its narration needs it.
 const sceneMs = (s: Scene) => Math.max(s.ms, s.voice.length * 62 + 1500);
 
@@ -408,27 +411,46 @@ export function SiteExplainer() {
   }, [index, playing, voiceOn, go]);
 
   // With the voice: each scene is narrated, and the next one starts once it is said.
+  // A recorded file /voix/<n>-<key>.mp3 is used when present (e.g. ElevenLabs voice);
+  // otherwise the browser's own French voice reads the text.
   useEffect(() => {
     if (!voiceOn || !playing) return;
-    const synth = window.speechSynthesis;
     let next = 0;
-    const u = new SpeechSynthesisUtterance(SCENES[index].voice);
-    u.lang = "fr-FR";
-    u.rate = 0.95;
-    const v = frenchVoice();
-    if (v) u.voice = v;
-    u.onend = () => {
-      next = window.setTimeout(() => go(index + 1), 1200);
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled) next = window.setTimeout(() => go(index + 1), 1200);
     };
-    synth.cancel();
-    synth.speak(u);
-    // Safety net if the browser never reports the end of the sentence.
-    const fallback = window.setTimeout(() => go(index + 1), sceneMs(SCENES[index]) + 12000);
+    const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+    let u: SpeechSynthesisUtterance | null = null;
+    const speak = () => {
+      if (u) return; // only once, whichever of error/rejection comes first
+      if (cancelled || !synth) return done();
+      u = new SpeechSynthesisUtterance(SCENES[index].voice);
+      u.lang = "fr-FR";
+      u.rate = 0.95;
+      const v = frenchVoice();
+      if (v) u.voice = v;
+      u.onend = done;
+      synth.cancel();
+      synth.speak(u);
+    };
+    const audio = new Audio(voiceFile(index));
+    audio.onended = done;
+    audio.onerror = speak;
+    audio.play().catch(() => {
+      if (!audio.error) speak();
+    });
+    // Safety net if the end is never reported.
+    const fallback = window.setTimeout(() => go(index + 1), sceneMs(SCENES[index]) + 20000);
     return () => {
+      cancelled = true;
       window.clearTimeout(next);
       window.clearTimeout(fallback);
-      u.onend = null;
-      synth.cancel();
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+      if (u) u.onend = null;
+      synth?.cancel();
     };
   }, [index, run, playing, voiceOn, go]);
 
