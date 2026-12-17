@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CustomFormulaCard, PackCard } from "@/components/PackCard";
 import { getCustomFormulaSettings } from "@/lib/settings";
-import { SectionTitle, SiteFooter } from "@/components/Brand";
+import { SiteFooter } from "@/components/Brand";
 
 export const metadata: Metadata = { title: "Nos formules — YALM Events" };
 
@@ -20,26 +20,22 @@ export default async function FormulesPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 overflow-x-clip bg-cream">
-          <section id="formules" className="relative scroll-mt-24 overflow-hidden py-24 text-bordeaux sm:py-32">
-            {/* Giant outlined word drifting behind the cards */}
-            <p
-              aria-hidden
-              data-parallax="0.4"
-              className="pointer-events-none absolute -right-[5%] top-6 select-none font-script text-[clamp(6rem,16vw,14rem)] leading-none text-bordeaux/[0.05]"
-            >
-              formules
+      <main className="flex-1 bg-cream text-bordeaux">
+        <section id="formules" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
+          <div className="text-center">
+            <p className="label-caps text-bordeaux/55">Des offres combinées</p>
+            <h1 className="mt-4 text-3xl sm:text-4xl">Nos formules</h1>
+            <p className="mx-auto mt-4 max-w-md leading-relaxed text-bordeaux/70">
+              Plusieurs prestations réunies, à un prix plus doux. Choisissez la vôtre ou composez-la.
             </p>
-            <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-              <SectionTitle index="02" eyebrow="Des offres combinées" title="Nos formules" align="left" />
-              <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {packs.map((pack) => (
-                  <PackCard key={pack.id} pack={pack} />
-                ))}
-                {customFormula.enabled && <CustomFormulaCard minItems={customFormula.minItems} />}
-              </div>
-            </div>
-          </section>
+          </div>
+          <div className="mt-14 flex flex-wrap justify-center gap-6 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.75rem)] lg:[&>*]:w-[calc((100%-3rem)/3)]">
+            {packs.map((pack) => (
+              <PackCard key={pack.id} pack={pack} />
+            ))}
+            {customFormula.enabled && <CustomFormulaCard minItems={customFormula.minItems} discountPercent={customFormula.discountPercent} />}
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>
