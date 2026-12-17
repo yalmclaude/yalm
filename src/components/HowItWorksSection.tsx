@@ -1,21 +1,19 @@
 import Link from "next/link";
 import { SectionTitle } from "@/components/Brand";
-import { SiteExplainer } from "@/components/SiteExplainer";
 import { HowItWorksVideo } from "@/components/HowItWorksVideo";
+import { CGV_RULES } from "@/lib/legal";
+import { CONTACT_PHONE, phoneHref } from "@/lib/contact";
 
-type Step = {
-  id: string;
-  title: string;
-  description: string;
-};
+// The essentials a visitor wants after the film, taken from the CGV so they stay in sync.
+const FACTS = [
+  { k: `${CGV_RULES.depositPercent} %`, v: "d'acompte pour bloquer votre date" },
+  { k: `J-${CGV_RULES.balanceDaysBefore}`, v: "dernier délai pour régler le solde en ligne" },
+  { k: `${CGV_RULES.filesKeptMonths} mois`, v: "pour retrouver vos souvenirs dans votre coffret" },
+];
 
-// Steps as cards with an oversized outlined number; hovering one turns it bordeaux and
-// zooms it slightly, so moving from 1 to 2 to 3 highlights each step in turn.
-export function HowItWorksSection({ steps }: { steps: Step[] }) {
-  if (steps.length === 0) return null;
-
+export function HowItWorksSection() {
   return (
-    <section id="comment-ca-marche" className="relative overflow-hidden bg-cream py-24 sm:py-32">
+    <section id="comment-ca-marche" className="relative bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle index="03" eyebrow="Le processus" title="Comment ça marche ?" align="left" />
 
@@ -23,46 +21,37 @@ export function HowItWorksSection({ steps }: { steps: Step[] }) {
           <HowItWorksVideo />
         </div>
 
-        <div className="mt-14 sm:mt-16">
-          <SiteExplainer />
-        </div>
+        <div className="mx-auto mt-16 max-w-4xl text-center text-bordeaux sm:mt-20">
+          <p className="label-caps text-bordeaux/55">Bon à savoir</p>
+          <div className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {FACTS.map((f) => (
+              <div key={f.k} className="border-t border-bordeaux/15 pt-5">
+                <p className="text-2xl">{f.k}</p>
+                <p className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-bordeaux/70">{f.v}</p>
+              </div>
+            ))}
+          </div>
 
-        <div className="relative mt-14 sm:mt-16">
-          <ol className="grid gap-12 sm:grid-cols-3 sm:gap-8">
-            {steps.map((step, index) => {
-              const content = (
-                <div className="step-card group relative h-full rounded-[2rem] border border-bordeaux/15 bg-cream-light p-8 transition-[transform,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:scale-105 hover:border-bordeaux hover:bg-bordeaux hover:shadow-[0_30px_60px_-25px_rgba(78,13,21,0.65)] sm:p-10">
-                  <span className="step-num block font-serif text-[clamp(3rem,5vw,4.2rem)] leading-none text-stroke-bordeaux">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-5 font-serif text-2xl text-bordeaux transition-colors duration-500 group-hover:text-cream">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-bordeaux/70 transition-colors duration-500 group-hover:text-cream/80">
-                    {step.description}
-                  </p>
-                  {index === 0 && (
-                    <span className="mt-6 inline-flex items-center gap-2 label-caps text-bordeaux transition-colors duration-500 group-hover:text-cream">
-                      Voir le catalogue
-                      <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-                    </span>
-                  )}
-                </div>
-              );
-
-              return (
-                <li key={step.id} data-fade-up data-delay={String(index * 0.12)}>
-                  {index === 0 ? (
-                    <Link href="/prestations" className="block h-full cursor-pointer">
-                      {content}
-                    </Link>
-                  ) : (
-                    content
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+          <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href="/prestations"
+              className="w-full rounded-full bg-bordeaux px-7 py-3.5 label-caps text-cream transition-colors hover:bg-bordeaux-light sm:w-auto"
+            >
+              Voir nos prestations
+            </Link>
+            <Link
+              href="/formules"
+              className="w-full rounded-full border border-bordeaux px-7 py-3.5 label-caps transition-colors hover:bg-bordeaux hover:text-cream sm:w-auto"
+            >
+              Voir nos formules
+            </Link>
+          </div>
+          <p className="mt-6 text-sm text-bordeaux/70">
+            Une question ?{" "}
+            <a href={phoneHref(CONTACT_PHONE)} className="underline underline-offset-4 hover:text-bordeaux">
+              {CONTACT_PHONE}
+            </a>
+          </p>
         </div>
       </div>
     </section>
