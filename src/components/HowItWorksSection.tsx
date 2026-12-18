@@ -7,7 +7,7 @@ export function HowItWorksSection() {
   return (
     <section id="comment-ca-marche" className="relative bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionTitle index="03" eyebrow="Le processus" title="Comment ça marche ?" align="left" />
+        <SectionTitle eyebrow="Le processus" title="Comment ça marche ?" align="left" />
 
         <div className="-mx-5 mt-14 sm:mx-0 sm:mt-16">
           <HowItWorksVideo />

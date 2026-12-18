@@ -102,10 +102,7 @@ export function ProductPath({ products }: { products: ProductWithImages[] }) {
           >
             <HalfDisc product={p} off={off} side={left ? "left" : "right"} />
             <div className="min-w-0">
-              <p className="label-caps text-bordeaux/45">{String(i + 1).padStart(2, "0")}</p>
-              <div className="mt-3">
-                <Info product={p} off={off} />
-              </div>
+              <Info product={p} off={off} />
             </div>
           </Wrap>
         );

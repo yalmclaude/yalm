@@ -26,7 +26,7 @@ export default async function PrestationsPage() {
       <SiteHeader />
       <main className="flex-1 overflow-x-clip bg-cream">
         <section id="prestations" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-          <SectionTitle index="01" eyebrow="Notre catalogue" title="Nos prestations" align="left" />
+          <SectionTitle eyebrow="Notre catalogue" title="Nos prestations" align="left" />
 
           {categories.map((category) => {
             const available = category.products.filter((p) => p.isAvailable);
@@ -37,7 +37,6 @@ export default async function PrestationsPage() {
                   <h3 className="font-serif text-xl uppercase tracking-[0.08em] text-bordeaux sm:text-2xl">
                     {category.name}
                   </h3>
-                  <span className="label-caps text-bordeaux/50">({String(available.length).padStart(2, "0")})</span>
                 </div>
                 <ProductPath products={available} />
               </div>
