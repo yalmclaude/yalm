@@ -20,12 +20,12 @@ export default function HomePage() {
       <main className="relative flex-1 overflow-x-clip bg-bordeaux">
         <SiteHeader overlay />
 
-        {/* Phones and tablets: the film at its own (landscape) format under the header, the
+        {/* Phones and tablets: the film at its own (landscape) format behind the transparent header, the
             title below it, so nothing is cropped. Computers: full screen, title over it. */}
-        <section className="relative w-full overflow-hidden bg-bordeaux-rich pt-[6.75rem] lg:flex lg:h-svh lg:items-center lg:justify-center lg:pt-0">
+        <section className="relative w-full overflow-hidden bg-bordeaux-rich lg:flex lg:h-svh lg:items-center lg:justify-center lg:pt-0">
           <div className="relative aspect-[457/333] w-full lg:absolute lg:inset-0 lg:aspect-auto">
             {first && <FullVideo url={first.url} poster={first.poster} title={first.title} />}
-            <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-b from-black/50 via-black/40 to-black/55 lg:block" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-transparent lg:via-black/40 lg:to-black/55" />
           </div>
           <div className="relative mx-auto max-w-3xl px-5 py-12 text-center text-cream lg:py-0">
             <h1 className="font-serif uppercase leading-[1.15] tracking-[0.04em] text-[clamp(1.8rem,5vw,3.2rem)]">
