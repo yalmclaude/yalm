@@ -20,21 +20,38 @@ export default function HomePage() {
       <main className="relative flex-1 overflow-x-clip bg-bordeaux">
         <SiteHeader overlay />
 
-        {/* Phones and tablets: the film at its own (landscape) format behind the transparent header, the
-            title below it, so nothing is cropped. Computers: full screen, title over it. */}
-        <section className="relative w-full overflow-hidden bg-bordeaux-rich lg:flex lg:h-svh lg:items-center lg:justify-center lg:pt-0">
-          <div className="relative aspect-[457/333] w-full lg:absolute lg:inset-0 lg:aspect-auto">
+        {/* Computers: the film full screen, the title over it. Phones and tablets: the film is
+            landscape, so it plays whole in the middle of the screen while a blurred, darkened copy
+            fills the rest behind the transparent header, the title above it and the buttons below. */}
+        <section className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden bg-bordeaux-rich pb-12 pt-32 text-center text-cream lg:h-svh lg:min-h-0 lg:items-center lg:p-0">
+          {first && (
+            <div aria-hidden className="absolute inset-0 lg:hidden">
+              <video
+                src={first.url}
+                poster={first.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                tabIndex={-1}
+                className="h-full w-full scale-125 object-cover blur-2xl"
+              />
+              <div className="absolute inset-0 bg-black/45" />
+            </div>
+          )}
+          <div className="relative order-2 my-8 aspect-[457/333] w-full lg:absolute lg:inset-0 lg:my-0 lg:aspect-auto">
             {first && <FullVideo url={first.url} poster={first.poster} title={first.title} />}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-transparent lg:via-black/40 lg:to-black/55" />
+            <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-b from-black/50 via-black/40 to-black/55 lg:block" />
           </div>
-          <div className="relative mx-auto max-w-3xl px-5 py-12 text-center text-cream lg:py-0">
-            <h1 className="font-serif uppercase leading-[1.15] tracking-[0.04em] text-[clamp(1.8rem,5vw,3.2rem)]">
+          <div className="contents lg:relative lg:mx-auto lg:block lg:max-w-3xl lg:px-5">
+            <h1 className="relative order-1 px-5 font-serif uppercase leading-[1.15] tracking-[0.04em] text-[clamp(1.8rem,5vw,3.2rem)] lg:px-0">
               Créons ensemble vos moments inoubliables
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-relaxed text-cream/85">
+            <p className="relative order-3 mx-auto max-w-xl px-5 text-[0.95rem] leading-relaxed text-cream/85 lg:mt-6 lg:px-0">
               Photobooth, vidéo, décoration et signalétique sur mesure pour vos mariages, anniversaires et événements.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="relative order-4 mt-8 flex flex-wrap justify-center gap-3 px-5 lg:mt-9 lg:px-0">
               <Link href="/formules" className="btn btn-cream">
                 Nos formules
               </Link>
