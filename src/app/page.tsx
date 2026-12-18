@@ -20,10 +20,14 @@ export default function HomePage() {
       <main className="relative flex-1 overflow-x-clip bg-bordeaux">
         <SiteHeader overlay />
 
-        <section className="relative flex h-svh w-full items-center justify-center overflow-hidden bg-bordeaux-rich">
-          {first && <FullVideo url={first.url} poster={first.poster} title={first.title} />}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/55" />
-          <div className="relative mx-auto max-w-3xl px-5 text-center text-cream">
+        {/* Phones and tablets: the film at its own (landscape) format under the header, the
+            title below it, so nothing is cropped. Computers: full screen, title over it. */}
+        <section className="relative w-full overflow-hidden bg-bordeaux-rich pt-[6.75rem] lg:flex lg:h-svh lg:items-center lg:justify-center lg:pt-0">
+          <div className="relative aspect-[457/333] w-full lg:absolute lg:inset-0 lg:aspect-auto">
+            {first && <FullVideo url={first.url} poster={first.poster} title={first.title} />}
+            <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-b from-black/50 via-black/40 to-black/55 lg:block" />
+          </div>
+          <div className="relative mx-auto max-w-3xl px-5 py-12 text-center text-cream lg:py-0">
             <h1 className="font-serif uppercase leading-[1.15] tracking-[0.04em] text-[clamp(1.8rem,5vw,3.2rem)]">
               Créons ensemble vos moments inoubliables
             </h1>
@@ -47,7 +51,7 @@ export default function HomePage() {
         {rest.map((v, i) => (
           <div key={v.url}>
             {i === 0 && <PhotoBand />}
-          <section className="relative h-svh w-full overflow-hidden bg-black">
+          <section className="relative aspect-[457/333] w-full overflow-hidden bg-black lg:aspect-auto lg:h-svh">
             <FullVideo url={v.url} poster={v.poster} title={v.title} />
             {v.title && <Caption text={v.title} />}
           </section>
