@@ -91,6 +91,20 @@ const INSTANTS = [
   { src: "/videos/instant-4.webp", alt: "La mariée sous les colliers de fleurs pendant la cérémonie" },
 ];
 
+function Still({ p, className }: { p: (typeof INSTANTS)[number]; className: string }) {
+  return (
+    <div className={`overflow-hidden rounded-2xl ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={p.src}
+        alt={p.alt}
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+      />
+    </div>
+  );
+}
+
 function PhotoBand() {
   return (
     <section id="en-images" className="bg-cream px-5 py-20 text-bordeaux sm:px-8 sm:py-28">
@@ -99,20 +113,12 @@ function PhotoBand() {
           <p className="label-caps text-bordeaux/55">En images</p>
           <h2 className="mt-4 text-[clamp(1.4rem,3vw,2rem)] leading-snug">Des instants qui restent</h2>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:[&>*:nth-child(even)]:translate-y-10">
-          {INSTANTS.map((p) => (
-            <div key={p.src} className="aspect-[3/4] overflow-hidden rounded-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.src}
-                alt={p.alt}
-                width={600}
-                height={800}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
-          ))}
+        {/* Mosaic: the couple large on the left, the henna wide top right, two portraits below. */}
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:aspect-[16/10] lg:grid-cols-4 lg:grid-rows-2">
+          <Still p={INSTANTS[2]} className="col-span-2 aspect-[4/5] lg:row-span-2 lg:aspect-auto" />
+          <Still p={INSTANTS[0]} className="col-span-2 aspect-[16/10] lg:aspect-auto" />
+          <Still p={INSTANTS[1]} className="aspect-[4/5] lg:aspect-auto" />
+          <Still p={INSTANTS[3]} className="aspect-[4/5] lg:aspect-auto" />
         </div>
       </div>
     </section>
