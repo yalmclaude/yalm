@@ -46,7 +46,7 @@ function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boo
   const cover = product.images[0]?.url;
   return (
     <div
-      className={`relative h-80 w-40 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-[28rem] sm:w-56 lg:h-[36rem] lg:w-[18rem] ${
+      className={`relative h-72 w-36 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-96 sm:w-48 lg:h-[34rem] lg:w-[17rem] ${
         side === "left" ? "rounded-r-full" : "rounded-l-full"
       }`}
     >

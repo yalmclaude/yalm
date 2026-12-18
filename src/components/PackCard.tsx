@@ -53,15 +53,20 @@ export function PackCard({ pack }: { pack: PackCardData }) {
       href={`/formules/${pack.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-bordeaux/10 bg-cream-light text-bordeaux transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(74,16,21,0.12)]"
     >
-      <div className="aspect-[4/3] overflow-hidden bg-beige-dark/40">
+      {/* Whole photo shown (no crop) over a blurred copy of itself filling the frame. */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-beige-dark/40">
         {photo && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={photo}
-            alt={pack.name}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          />
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-75" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo}
+              alt={pack.name}
+              loading="lazy"
+              className="relative h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          </>
         )}
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
