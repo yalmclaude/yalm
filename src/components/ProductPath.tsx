@@ -51,13 +51,13 @@ function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boo
       }`}
     >
       {cover ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={cover}
-          alt={product.name}
-          loading="lazy"
-          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${off ? "grayscale" : ""}`}
-        />
+        // Whole photo (not zoomed in) over a blurred copy of itself filling the half disc.
+        <div className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${off ? "grayscale" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cover} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-150 object-cover blur-2xl brightness-90" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cover} alt={product.name} loading="lazy" className="relative h-full w-full object-contain" />
+        </div>
       ) : (
         <div className="flex h-full items-center justify-center font-serif text-3xl text-bordeaux/30">Y</div>
       )}
