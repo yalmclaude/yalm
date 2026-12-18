@@ -41,12 +41,13 @@ function Info({ product, off }: { product: ProductWithImages; off: boolean }) {
   );
 }
 
-// The photo itself is a half disc whose round side faces the centre of the page.
+// The photo sits in a shape rounded on the side facing the centre of the page, wide
+// enough (about 4:5) for the photo to show without heavy cropping.
 function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boolean; side: "left" | "right" }) {
   const cover = product.images[0]?.url;
   return (
     <div
-      className={`relative h-72 w-36 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-96 sm:w-48 lg:h-[34rem] lg:w-[17rem] ${
+      className={`relative h-60 w-48 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-96 sm:w-[19rem] lg:h-[27rem] lg:w-[21.5rem] ${
         side === "left" ? "rounded-r-full" : "rounded-l-full"
       }`}
     >
@@ -88,7 +89,7 @@ function Wrap({ product, off, className, style, children }: {
 export function ProductPath({ products }: { products: ProductWithImages[] }) {
   if (products.length === 0) return null;
   return (
-    <div className="mx-auto grid max-w-6xl gap-y-28 px-2 pb-24 sm:px-8 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-44 lg:px-12 lg:pb-80 lg:[&>*:nth-child(even)]:translate-y-64">
+    <div className="mx-auto grid max-w-7xl gap-y-24 px-2 pb-24 sm:px-8 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-44 lg:px-12 lg:pb-80 lg:[&>*:nth-child(even)]:translate-y-64">
       {products.map((p, i) => {
         const left = i % 2 === 0;
         const off = !p.isAvailable;
@@ -97,7 +98,7 @@ export function ProductPath({ products }: { products: ProductWithImages[] }) {
             key={p.id}
             product={p}
             off={off}
-            className={`flex items-center gap-8 sm:gap-12 ${left ? "" : "flex-row-reverse text-right"}`}
+            className={`flex items-center gap-6 sm:gap-10 ${left ? "" : "flex-row-reverse text-right"}`}
           >
             <HalfDisc product={p} off={off} side={left ? "left" : "right"} />
             <div className="min-w-0">
