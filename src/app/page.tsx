@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/Brand";
-import { getHomeVideos } from "@/lib/settings";
 import { CGV_RULES } from "@/lib/legal";
 
-// Rendered on every request so videos added in the admin show up immediately.
-export const dynamic = "force-dynamic";
+// Home videos, served from the site itself (public/videos) rather than Vercel Blob, whose
+// Hobby transfer quota the videos kept exhausting. To change them, replace the files.
+const VIDEOS = [
+  { url: "/videos/accueil-1.mp4", poster: "/videos/accueil-1-poster.jpg", title: "" },
+  { url: "/videos/accueil-2.mp4", poster: "/videos/accueil-2-poster.jpg", title: "" },
+];
 
 // Home: videos only, from the very top. The first one fills the screen behind the
 // transparent header with the title and buttons over it; the others follow, each full
 // screen. Without any video yet, a bordeaux screen holds the title.
-export default async function HomePage() {
-  const videos = await getHomeVideos();
-  const [first, ...rest] = videos;
+export default function HomePage() {
+  const [first, ...rest] = VIDEOS;
 
   return (
     <>
@@ -20,8 +22,8 @@ export default async function HomePage() {
         <SiteHeader overlay />
 
         <section className="relative flex h-svh w-full items-center justify-center overflow-hidden bg-bordeaux-rich">
-          {first && <FullVideo url={first.url} title={first.title} />}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" />
+          {first && <FullVideo url={first.url} poster={first.poster} title={first.title} />}
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/55" />
           <div className="relative mx-auto max-w-3xl px-5 text-center text-cream">
             <h1 className="font-serif uppercase leading-[1.15] tracking-[0.04em] text-[clamp(1.8rem,5vw,3.2rem)]">
               Créons ensemble vos moments inoubliables
@@ -47,7 +49,7 @@ export default async function HomePage() {
           <div key={v.url}>
             <Interlude index={i} />
           <section className="relative h-svh w-full overflow-hidden bg-black">
-            <FullVideo url={v.url} title={v.title} />
+            <FullVideo url={v.url} poster={v.poster} title={v.title} />
             {v.title && <Caption text={v.title} />}
           </section>
           </div>
@@ -58,10 +60,11 @@ export default async function HomePage() {
   );
 }
 
-function FullVideo({ url, title }: { url: string; title: string }) {
+function FullVideo({ url, poster, title }: { url: string; poster: string; title: string }) {
   return (
     <video
       src={url}
+      poster={poster}
       autoPlay
       muted
       loop
