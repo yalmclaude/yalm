@@ -1,6 +1,7 @@
 import { CONTACT_PHONE } from "@/lib/contact";
 import Link from "next/link";
 import { productVideo } from "@/lib/productVideos";
+import { HoverVideo } from "@/components/HoverVideo";
 import type { Product } from "@prisma/client";
 import { formatPrice, parseDurationOptions, paymentTermsLabel } from "@/lib/format";
 import { canBuy, canRent, startingPrice } from "@/lib/pricing";
@@ -58,15 +59,10 @@ function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boo
       }`}
     >
       {video ? (
-        <video
+        <HoverVideo
           src={video.src}
           poster={video.poster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-label={product.name}
+          label={product.name}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       ) : cover ? (
