@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/Brand";
 import { QuoteContact } from "@/components/QuoteContact";
 import { BookingForm } from "@/components/BookingForm";
 import { ProductGallery } from "@/components/ProductGallery";
+import { productVideo } from "@/lib/productVideos";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { formatPrice, formatHours, depositLabel, hasDeposit, parseDurationOptions } from "@/lib/format";
 import { canBuy, canRent } from "@/lib/pricing";
@@ -31,7 +32,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <div data-fade-up>
-              <ProductGallery images={product.images} alt={product.name} />
+              <ProductGallery images={product.images} alt={product.name} video={productVideo(product.slug)} />
             </div>
             <p data-fade-up className="label-caps text-bordeaux/60">
               {product.category.name}
