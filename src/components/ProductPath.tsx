@@ -49,8 +49,12 @@ function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boo
   const video = off ? null : productVideo(product.slug);
   return (
     <div
-      className={`relative h-60 w-48 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-96 sm:w-[19rem] lg:h-[27rem] lg:w-[21.5rem] ${
-        side === "left" ? "rounded-r-full" : "rounded-l-full"
+      className={`relative shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] ${
+        // Videos are vertical (9:16): their shape takes that format, a bit taller than the
+        // photos', rounded as a half oval so the round side follows the tall frame.
+        video
+          ? `aspect-[9/16] h-72 sm:h-[28rem] lg:h-[34rem] ${side === "left" ? "rounded-r-[100%_50%]" : "rounded-l-[100%_50%]"}`
+          : `h-60 w-48 sm:h-96 sm:w-[19rem] lg:h-[27rem] lg:w-[21.5rem] ${side === "left" ? "rounded-r-full" : "rounded-l-full"}`
       }`}
     >
       {video ? (
