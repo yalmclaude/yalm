@@ -1,5 +1,6 @@
 import { CONTACT_PHONE } from "@/lib/contact";
 import Link from "next/link";
+import { productVideo } from "@/lib/productVideos";
 import type { Product } from "@prisma/client";
 import { formatPrice, parseDurationOptions, paymentTermsLabel } from "@/lib/format";
 import { canBuy, canRent, startingPrice } from "@/lib/pricing";
@@ -45,13 +46,26 @@ function Info({ product, off }: { product: ProductWithImages; off: boolean }) {
 // enough (about 4:5) for the photo to show without heavy cropping.
 function HalfDisc({ product, off, side }: { product: ProductWithImages; off: boolean; side: "left" | "right" }) {
   const cover = product.images[0]?.url;
+  const video = off ? null : productVideo(product.slug);
   return (
     <div
       className={`relative h-60 w-48 shrink-0 overflow-hidden bg-beige-dark shadow-[0_24px_50px_-30px_rgba(78,13,21,0.55)] sm:h-96 sm:w-[19rem] lg:h-[27rem] lg:w-[21.5rem] ${
         side === "left" ? "rounded-r-full" : "rounded-l-full"
       }`}
     >
-      {cover ? (
+      {video ? (
+        <video
+          src={video.src}
+          poster={video.poster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-label={product.name}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : cover ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={cover}
